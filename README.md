@@ -34,7 +34,7 @@ no final do endereço ou aperte **D** dentro do app.
 
 O modo demo faz sozinho, em loop (~35 s por volta), na ordem:
 
-1. digita **“vía aérea”** na busca
+1. digita **“evaluación de la vía aérea”** na busca
 2. abre o mapa da avaliação da via aérea
 3. dá **zoom** no mapa (2×) — mostra que o texto continua legível
 4. abre em **tela cheia** e amplia mais
@@ -65,11 +65,11 @@ atlas-web/
 │  ├─ css/app.css
 │  ├─ js/data.js              ← TÍTULOS, VOLUMES, CATEGORIAS, BONOS
 │  ├─ js/app.js               ← lógica, busca, zoom, favoritos, demo
-│  └─ mapas/                  ← 19 mapas em .webp (1400 px) + th/ (miniaturas 620 px)
+│  └─ mapas/                  ← 57 mapas em .webp (1400 px) + th/ (miniaturas 620 px)
 └─ README.md
 ```
 
-Os mapas vieram da pasta `IMAGENS PARA TRADUZIR/01 - Mapas mentais` (os 19 `.png`),
+Os mapas vieram da pasta `IMAGENS PARA TRADUZIR/01 - Mapas mentais` (os `.png` originais e os `V01-P001…P020` e `V02-P021…P040`),
 já convertidos para `.webp` (de ~2,4 MB para ~250 KB cada, mesma qualidade visual na tela).
 
 ---
@@ -78,7 +78,7 @@ já convertidos para `.webp` (de ~2,4 MB para ~250 KB cada, mesma qualidade visu
 
 Tudo em `assets/js/data.js`:
 
-- `VOLS` → nome, cor e quantidade exibida de cada volume (hoje somam **200**, só para a gravação)
+- `VOLS` → nome e cor de cada volume (a quantidade de mapas é contada sozinha a partir de `MAPS`)
 - `CATS` → chips de filtro
 - `MAPS` → cada mapa: `id`, `vol`, `cat`, `title`, `desc`, `tags`, `file`
 - `BONOS` → os 4 bônus do Plan Completo
@@ -123,7 +123,7 @@ Ou só o app puro, sem moldura:
 
 ## 7. O que é MVP (e o que ficou de fora)
 
-Pronto e funcionando: biblioteca com 19 mapas reais, busca instantânea, filtros por
+Pronto e funcionando: biblioteca com 57 mapas reais, busca instantânea, filtros por
 categoria, filtro por volume, favoritos (salvos no navegador), visor com zoom e
 tela cheia, tela de bônus, toasts de download e recorrido automático.
 

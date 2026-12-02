@@ -3,20 +3,20 @@
    y agrega un objeto abajo. Nada más. */
 
 window.VOLS = [
-  { n: 1,  name: "Oxigenación y fisiología", color: "#0E7C86", count: 22 },
-  { n: 2,  name: "Farmacología IV",          color: "#2F6E9E", count: 21 },
-  { n: 3,  name: "Vía aérea",                color: "#7A5EA8", count: 19 },
-  { n: 4,  name: "Anestesia general",        color: "#B4562F", count: 20 },
-  { n: 5,  name: "Monitorización no invasiva", color: "#3E7D52", count: 18 },
-  { n: 6,  name: "Fluidos y cristaloides",   color: "#9A7B26", count: 21 },
-  { n: 7,  name: "ECG y ritmos",             color: "#185D6B", count: 20 },
-  { n: 8,  name: "Regional y dolor",         color: "#8A4B6B", count: 19 },
-  { n: 9,  name: "Crisis y emergencias",     color: "#A33A3A", count: 21 },
-  { n: 10, name: "Poblaciones especiales",   color: "#4A5A78", count: 19 }
+  { n: 1,  name: "Evaluación preanestésica y vía aérea", color: "#0E7C86" },
+  { n: 2,  name: "Farmacología IV",          color: "#2F6E9E" },
+  { n: 3,  name: "Vía aérea",                color: "#7A5EA8" },
+  { n: 4,  name: "Anestesia general",        color: "#B4562F" },
+  { n: 5,  name: "Monitorización no invasiva", color: "#3E7D52" },
+  { n: 6,  name: "Fluidos y cristaloides",   color: "#9A7B26" },
+  { n: 7,  name: "ECG y ritmos",             color: "#185D6B" },
+  { n: 8,  name: "Regional y dolor",         color: "#8A4B6B" },
+  { n: 9,  name: "Crisis y emergencias",     color: "#A33A3A" },
+  { n: 10, name: "Poblaciones especiales",   color: "#4A5A78" }
 ];
 
 window.CATS = [
-  "Vía aérea", "Farmacología", "Monitorización", "ECG", "Regional",
+  "Vía aérea", "Preoperatorio", "Farmacología", "Monitorización", "ECG", "Regional",
   "Crisis", "Fluidos", "Obstetricia", "Dolor", "Fisiología", "General"
 ];
 
@@ -24,14 +24,6 @@ window.MAPS = [
   { id: "01", vol: 1, cat: "Fisiología", title: "Aporte y consumo de oxígeno",
     desc: "Por qué una SpO₂ alta no garantiza entrega de oxígeno a los tejidos.",
     tags: ["DO₂", "VO₂", "Anemia"], file: "01" },
-
-  { id: "02", vol: 2, cat: "Farmacología", title: "Propofol: hipnosis y repercusión circulatoria",
-    desc: "Del bolo a la infusión: redistribución, hipotensión y recuperación.",
-    tags: ["Hipnóticos", "TIVA", "Hemodinamia"], file: "02" },
-
-  { id: "03", vol: 3, cat: "Vía aérea", title: "Evaluación de la vía aérea: dificultad en múltiples tareas",
-    desc: "Cuatro tareas distintas: mascarilla, supraglótico, intubación y rescate.",
-    tags: ["VAD", "Mascarilla", "Rescate"], file: "03" },
 
   { id: "04", vol: 4, cat: "Monitorización", title: "De la señal a la decisión clínica",
     desc: "SpO₂ y capnografía: dos señales que no miden lo mismo.",
@@ -95,7 +87,169 @@ window.MAPS = [
 
   { id: "20", vol: 4, cat: "General", title: "Anestesia balanceada: componentes e integración",
     desc: "Hipnosis, analgesia, relajación y el porqué de cada componente.",
-    tags: ["Hipnosis", "Analgesia", "Relajación"], file: "20" }
+    tags: ["Hipnosis", "Analgesia", "Relajación"], file: "20" },
+
+  /* ---- Volumen 01 · páginas 001–020 (agregadas el 02/12/2026) ---- */
+  { id: "v01-p001", vol: 1, cat: "Preoperatorio", title: "Evaluación preanestésica: objetivos y estructura",
+    desc: "Historia, examen, riesgo y plan: del paciente al plan anestésico individualizado.",
+    tags: ["Preanestesia", "Riesgo", "Plan"], file: "v01-p001" },
+
+  { id: "v01-p002", vol: 1, cat: "Preoperatorio", title: "Clasificación ASA: estado físico y riesgo",
+    desc: "Las seis categorías ASA y el sufijo E: describen al paciente, no la cirugía.",
+    tags: ["ASA", "Estado físico", "Emergencia"], file: "v01-p002" },
+
+  { id: "v01-p003", vol: 1, cat: "Preoperatorio", title: "Historia clínica y antecedentes anestésicos",
+    desc: "Antecedentes, anestesias previas, familia, alergias y hábitos que orientan el plan.",
+    tags: ["Anamnesis", "Alergias", "Antecedentes"], file: "v01-p003" },
+
+  { id: "v01-p004", vol: 1, cat: "Preoperatorio", title: "Evaluación cardiovascular preoperatoria",
+    desc: "Condiciones activas, capacidad funcional y riesgo quirúrgico evaluados en conjunto.",
+    tags: ["Cardiopatía", "Riesgo quirúrgico", "ECG"], file: "v01-p004" },
+
+  { id: "v01-p005", vol: 1, cat: "Preoperatorio", title: "Capacidad funcional y reserva fisiológica",
+    desc: "Cuánto esfuerzo tolera el paciente: METs, cómo preguntar y sus límites.",
+    tags: ["MET", "Reserva", "Esfuerzo"], file: "v01-p005" },
+
+  { id: "v01-p006", vol: 1, cat: "Preoperatorio", title: "Evaluación pulmonar y riesgo respiratorio",
+    desc: "Factores del paciente y de la cirugía, apnea del sueño y optimización previa.",
+    tags: ["EPOC", "Atelectasia", "Apnea del sueño"], file: "v01-p006" },
+
+  { id: "v01-p007", vol: 1, cat: "Preoperatorio", title: "Ayuno preoperatorio y riesgo de aspiración",
+    desc: "Proteger la vía aérea sin deshidratar: líquidos claros, sólidos y estómago lleno.",
+    tags: ["Ayuno", "Aspiración", "Estómago lleno"], file: "v01-p007" },
+
+  { id: "v01-p008", vol: 1, cat: "Preoperatorio", title: "Medicación habitual en el perioperatorio",
+    desc: "Continuar, ajustar o suspender: una decisión fármaco por fármaco.",
+    tags: ["Medicación crónica", "IECA", "Corticoides"], file: "v01-p008" },
+
+  { id: "v01-p009", vol: 1, cat: "Preoperatorio", title: "Anticoagulantes y antiagregantes: equilibrio de riesgos",
+    desc: "Entre la trombosis y el sangrado: stents, neuroeje y terapia puente.",
+    tags: ["Anticoagulación", "Antiagregación", "Neuroeje"], file: "v01-p009" },
+
+  { id: "v01-p010", vol: 1, cat: "Preoperatorio", title: "Diabetes: control glucémico perioperatorio",
+    desc: "Evitar la hipoglucemia y la hiperglucemia: ayuno, insulina e iSGLT2.",
+    tags: ["Glucemia", "Insulina", "iSGLT2"], file: "v01-p010" },
+
+  { id: "v01-p011", vol: 1, cat: "Preoperatorio", title: "Exámenes complementarios: cuándo solicitarlos",
+    desc: "Pedir solo cuando el resultado cambia la conducta.",
+    tags: ["Laboratorio", "ECG", "Radiografía"], file: "v01-p011" },
+
+  { id: "v01-p012", vol: 1, cat: "Preoperatorio", title: "Consentimiento informado en anestesia",
+    desc: "Información, comprensión, capacidad y decisión libre: un diálogo, no solo una firma.",
+    tags: ["Consentimiento", "Ética", "Documentación"], file: "v01-p012" },
+
+  { id: "v01-p013", vol: 1, cat: "Vía aérea", title: "Anatomía de la vía aérea superior",
+    desc: "Faringe, lengua, epiglotis, laringe e inervación con sus reparos clave.",
+    tags: ["Anatomía", "Laringe", "Cricotiroidea"], file: "v01-p013" },
+
+  { id: "v01-p014", vol: 1, cat: "Vía aérea", title: "Evaluación de la vía aérea: dificultad en múltiples tareas",
+    desc: "Ventilar, oxigenar, intubar y acceder: cada tarea tiene sus predictores.",
+    tags: ["Mallampati", "Predictores", "Ecografía"], file: "v01-p014" },
+
+  { id: "v01-p015", vol: 1, cat: "Vía aérea", title: "Ventilación con mascarilla difícil: predictores",
+    desc: "Predictores, sello, obstrucción y las maniobras que rescatan la ventilación.",
+    tags: ["Mascarilla", "Cánula", "Dos manos"], file: "v01-p015" },
+
+  { id: "v01-p016", vol: 1, cat: "Vía aérea", title: "Laringoscopia e intubación difícil: predictores",
+    desc: "Cormack-Lehane, posición, videolaringoscopia y adyuvantes como el bougie.",
+    tags: ["Cormack-Lehane", "Videolaringoscopia", "Bougie"], file: "v01-p016" },
+
+  { id: "v01-p017", vol: 1, cat: "Vía aérea", title: "Preoxigenación y reserva de oxígeno",
+    desc: "Ganar tiempo de apnea segura: capacidad residual funcional y oxigenación apneica.",
+    tags: ["Preoxigenación", "CRF", "Apnea"], file: "v01-p017" },
+
+  { id: "v01-p018", vol: 1, cat: "Vía aérea", title: "Dispositivos supraglóticos",
+    desc: "Indicaciones, segunda generación, limitaciones y su papel en el rescate.",
+    tags: ["Supraglótico", "Mascarilla laríngea", "Rescate"], file: "v01-p018" },
+
+  { id: "v01-p019", vol: 1, cat: "Vía aérea", title: "Vía aérea difícil prevista: planificación",
+    desc: "Plan A, B, C y D antes de empezar, e intubación despierto.",
+    tags: ["Plan A-D", "Intubación despierto", "VAD"], file: "v01-p019" },
+
+  { id: "v01-p020", vol: 1, cat: "Vía aérea", title: "No intubo, no oxigeno: acceso frontal del cuello",
+    desc: "Reconocer la situación y la cricotiroidotomía con bisturí, bougie y tubo.",
+    tags: ["NINO", "Cricotiroidotomía", "Emergencia"], file: "v01-p020" },
+
+  /* ---- Volumen 02 · páginas 021–040 (agregadas el 02/12/2026) ---- */
+  { id: "v02-p021", vol: 2, cat: "Farmacología", title: "Propofol: hipnosis y repercusión circulatoria",
+    desc: "Del bolo a la infusión: redistribución, hipotensión y depresión respiratoria.",
+    tags: ["Hipnóticos", "TIVA", "Hemodinamia"], file: "v02-p021" },
+
+  { id: "v02-p022", vol: 2, cat: "Farmacología", title: "Farmacocinética aplicada: distribución y redistribución",
+    desc: "Por qué un fármaco empieza y termina de actuar: compartimentos y vida media contextual.",
+    tags: ["Compartimentos", "Redistribución", "Vida media"], file: "v02-p022" },
+
+  { id: "v02-p023", vol: 2, cat: "Farmacología", title: "Etomidato: estabilidad hemodinámica y eje suprarrenal",
+    desc: "Un inductor con poca repercusión circulatoria y efecto transitorio sobre el cortisol.",
+    tags: ["Inductores", "Cortisol", "Hemodinamia"], file: "v02-p023" },
+
+  { id: "v02-p024", vol: 2, cat: "Farmacología", title: "Ketamina: disociación, analgesia y efecto simpático",
+    desc: "Antagonista NMDA: anestesia disociativa con respiración y reflejos conservados.",
+    tags: ["NMDA", "Broncodilatación", "Analgesia"], file: "v02-p024" },
+
+  { id: "v02-p025", vol: 2, cat: "Farmacología", title: "Tiopental y barbitúricos",
+    desc: "Un inductor clásico: redistribución, protección cerebral y porfiria.",
+    tags: ["Barbitúricos", "Inducción", "Porfiria"], file: "v02-p025" },
+
+  { id: "v02-p026", vol: 2, cat: "Farmacología", title: "Benzodiacepinas: ansiolisis, amnesia y sedación",
+    desc: "Calmar sin analgesiar: midazolam, depresión respiratoria y flumazenil.",
+    tags: ["Midazolam", "GABA-A", "Flumazenil"], file: "v02-p026" },
+
+  { id: "v02-p027", vol: 2, cat: "Farmacología", title: "Dexmedetomidina: sedación cooperativa",
+    desc: "Agonista alfa-2: sedación con respiración espontánea, bradicardia e hipotensión.",
+    tags: ["Alfa-2", "Sedación", "Intubación despierto"], file: "v02-p027" },
+
+  { id: "v02-p028", vol: 2, cat: "Farmacología", title: "Opioides: receptores y efectos",
+    desc: "Receptores mu, kappa y delta, sitios de acción, tolerancia y efectos sistémicos.",
+    tags: ["Receptor mu", "Analgesia", "Tolerancia"], file: "v02-p028" },
+
+  { id: "v02-p029", vol: 2, cat: "Farmacología", title: "Fentanilo, sufentanilo y remifentanilo",
+    desc: "Opioides de inicio rápido: acumulación, rigidez y transición analgésica.",
+    tags: ["Fentanilo", "Remifentanilo", "Infusión"], file: "v02-p029" },
+
+  { id: "v02-p030", vol: 2, cat: "Farmacología", title: "Opioides de larga duración: morfina, hidromorfona y metadona",
+    desc: "Analgesia prolongada con atención a metabolitos, función renal y QT.",
+    tags: ["Morfina", "Metadona", "Insuficiencia renal"], file: "v02-p030" },
+
+  { id: "v02-p031", vol: 2, cat: "Farmacología", title: "Efectos adversos de los opioides",
+    desc: "La sedación avisa antes que la apnea: respiración, náuseas, prurito e íleo.",
+    tags: ["Depresión respiratoria", "Náuseas", "Prurito"], file: "v02-p031" },
+
+  { id: "v02-p032", vol: 2, cat: "Farmacología", title: "Naloxona: reversión de opioides",
+    desc: "Titular para recuperar la ventilación sin perder toda la analgesia, y vigilar la renarcotización.",
+    tags: ["Naloxona", "Reversión", "Renarcotización"], file: "v02-p032" },
+
+  { id: "v02-p033", vol: 2, cat: "Farmacología", title: "Unión neuromuscular: fisiología aplicada",
+    desc: "Acetilcolina, receptor nicotínico y acetilcolinesterasa: la base del bloqueo.",
+    tags: ["Placa motora", "Acetilcolina", "Receptor nicotínico"], file: "v02-p033" },
+
+  { id: "v02-p034", vol: 2, cat: "Farmacología", title: "Succinilcolina: despolarización y precauciones",
+    desc: "Inicio rápido y corta duración: hiperpotasemia, pseudocolinesterasa e hipertermia maligna.",
+    tags: ["Succinilcolina", "Hiperpotasemia", "Fasciculaciones"], file: "v02-p034" },
+
+  { id: "v02-p035", vol: 2, cat: "Farmacología", title: "Bloqueantes neuromusculares no despolarizantes",
+    desc: "Aminoesteroides y bencilisoquinolinas: elegir por inicio, duración y eliminación.",
+    tags: ["Rocuronio", "Cisatracurio", "Hofmann"], file: "v02-p035" },
+
+  { id: "v02-p036", vol: 2, cat: "Farmacología", title: "Monitorización del bloqueo neuromuscular",
+    desc: "Tren de cuatro y relación TOF ≥ 0,9 para evitar la parálisis residual.",
+    tags: ["TOF", "Parálisis residual", "Aductor del pulgar"], file: "v02-p036" },
+
+  { id: "v02-p037", vol: 2, cat: "Farmacología", title: "Reversión del bloqueo: neostigmina y sugammadex",
+    desc: "Revertir según la profundidad medida: efecto techo y encapsulación del rocuronio.",
+    tags: ["Neostigmina", "Sugammadex", "Reversión"], file: "v02-p037" },
+
+  { id: "v02-p038", vol: 2, cat: "Farmacología", title: "Náuseas y vómitos postoperatorios: profilaxis",
+    desc: "Estimar el riesgo y combinar antieméticos con mecanismos distintos.",
+    tags: ["NVPO", "Antieméticos", "Factores de riesgo"], file: "v02-p038" },
+
+  { id: "v02-p039", vol: 2, cat: "Farmacología", title: "Vasopresores e inotrópicos en anestesia",
+    desc: "Fenilefrina, efedrina, noradrenalina y adrenalina: tratar la causa de la hipotensión.",
+    tags: ["Vasopresores", "Hipotensión", "Inotrópicos"], file: "v02-p039" },
+
+  { id: "v02-p040", vol: 2, cat: "Farmacología", title: "Interacciones entre hipnóticos y opioides",
+    desc: "Sinergia e isobologramas: menos de cada uno, más efecto juntos.",
+    tags: ["Sinergia", "Isobolograma", "TIVA"], file: "v02-p040" }
 ];
 
 window.BONOS = [

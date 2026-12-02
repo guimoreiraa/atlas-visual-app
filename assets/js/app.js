@@ -14,6 +14,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var volOf = function (n) { return VOLS.filter(function (v) { return v.n === n; })[0]; };
+  var volCount = function (n) { return MAPS.filter(function (m) { return m.vol === n; }).length; };
   var byId = function (id) { return MAPS.filter(function (m) { return m.id === id; })[0]; };
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
 
@@ -79,8 +80,8 @@
         '</div>' +
       '</div>' +
       '<div class="hero-deck">' +
-        '<img src="assets/mapas/th/03.webp" alt="">' +
-        '<img src="assets/mapas/th/02.webp" alt="">' +
+        '<img src="assets/mapas/th/v01-p014.webp" alt="">' +
+        '<img src="assets/mapas/th/v02-p021.webp" alt="">' +
         '<img src="assets/mapas/th/19.webp" alt="">' +
       '</div>' +
     '</section>';
@@ -100,7 +101,7 @@
     var title = "Todos los mapas";
     var sub = arr.length + " de +200 mapas · 10 volúmenes";
     if (state.q) { title = 'Resultados para “' + esc(state.q) + '”'; sub = arr.length + (arr.length === 1 ? " mapa encontrado" : " mapas encontrados"); }
-    else if (state.vol) { var v = volOf(state.vol); title = "Volumen " + (state.vol < 10 ? "0" + state.vol : state.vol) + " · " + v.name; sub = v.count + " mapas en este volumen"; }
+    else if (state.vol) { var v = volOf(state.vol); title = "Volumen " + (state.vol < 10 ? "0" + state.vol : state.vol) + " · " + v.name; var c = volCount(state.vol); sub = c + (c === 1 ? " mapa en este volumen" : " mapas en este volumen"); }
     else if (state.cat !== "all") { title = state.cat; sub = arr.length + " mapas en esta categoría"; }
 
     return (showHero ? heroHTML() : "") +
@@ -420,6 +421,10 @@
   });
 
   document.addEventListener("keydown", function (e) {
+    if ($("#wl").classList.contains("is-on")) {
+      if (e.key === "Escape" && !$("#wl").classList.contains("is-first")) closeWelcome();
+      return;
+    }
     if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
     if (e.key === "Escape") {
       if ($("#lb").classList.contains("is-on")) closeLB();
@@ -438,7 +443,7 @@
   function renderVols() {
     $("#volList").innerHTML = VOLS.map(function (v) {
       return '<button class="vol" data-vol="' + v.n + '"><i style="background:' + v.color + '"></i><b>' +
-        (v.n < 10 ? "0" + v.n : v.n) + '</b><span>' + esc(v.name) + '</span><em>' + v.count + '</em></button>';
+        (v.n < 10 ? "0" + v.n : v.n) + '</b><span>' + esc(v.name) + '</span><em>' + volCount(v.n) + '</em></button>';
     }).join("");
   }
   function syncVols() {
@@ -546,7 +551,7 @@
       .then(function () { return moveTo($("#q")); })
       .then(function () { return clickEl($("#q")); })
       .then(function () { return step(250); })
-      .then(function () { return typeInto($("#q"), "vía aérea", tok); })
+      .then(function () { return typeInto($("#q"), "evaluación de la vía aérea", tok); })
       .then(function () { return step(900); })
 
       // 2 · abrir un mapa
@@ -631,12 +636,58 @@
     if ((e.key === "d" || e.key === "D") && !e.target.closest("input") && !demo.running) startDemo();
   });
 
+  /* ---------------- bienvenida / nombre del usuario ---------------- */
+  var NAME_KEY = "atlas.name";
+  function getName() {
+    try { return (localStorage.getItem(NAME_KEY) || "").trim(); } catch (e) { return ""; }
+  }
+  function initials(name) {
+    var p = name.replace(/^(dra?|dr)\.?\s+/i, "").split(/\s+/).filter(Boolean);
+    if (!p.length) return "?";
+    return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  }
+  function applyName(name) {
+    if (!name) return;
+    $("#userAv").textContent = initials(name);
+    $("#userName").textContent = name;
+    $("#userSub").textContent = "Anestesiología";
+  }
+  function openWelcome(first) {
+    var wl = $("#wl");
+    wl.classList.toggle("is-first", !!first);
+    wl.classList.add("is-on");
+    wl.setAttribute("aria-hidden", "false");
+    $("#wlName").value = first ? "" : getName();
+    setTimeout(function () { $("#wlName").focus(); $("#wlName").select(); }, 60);
+  }
+  function closeWelcome() {
+    $("#wl").classList.remove("is-on");
+    $("#wl").setAttribute("aria-hidden", "true");
+  }
+  $("#wlForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#wlName").value.replace(/\s+/g, " ").trim();
+    if (!name) { $("#wlName").focus(); return; }
+    var first = $("#wl").classList.contains("is-first");
+    try { localStorage.setItem(NAME_KEY, name); } catch (err) {}
+    applyName(name);
+    closeWelcome();
+    toast(first ? "¡Hola, " + name.split(" ")[0] + "! Tu biblioteca está lista." : "Nombre actualizado", "ok");
+  });
+  $("#wlSkip").addEventListener("click", closeWelcome);
+  $("#user").addEventListener("click", function () { if (!demo.running) openWelcome(false); });
+
   /* ---------------- arranque ---------------- */
   renderVols();
   render();
   bindLB();
 
   var params = new URLSearchParams(location.search);
+  // En modo demo (y en el embed, que usa ?demo=1) se mantiene el perfil de ejemplo.
+  if (!params.has("demo")) {
+    if (getName()) applyName(getName());
+    else openWelcome(true);
+  }
   if (params.has("demo")) setTimeout(startDemo, 900);
   if (params.has("map")) openMap(params.get("map"));
   window.AtlasApp = { startDemo: startDemo, stopDemo: stopDemo, state: state };

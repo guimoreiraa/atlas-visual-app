@@ -66,13 +66,13 @@
         <b>Acceso de por vida</b>
         <span>Actualizaciones incluidas</span>
       </div>
-      <div class="user">
-        <span class="avatar"><img src="assets/mapas/dra-camille.webp" alt="Dra. Camille Rodriguez Laurent"></span>
+      <button class="user" id="user" type="button" title="Cambiar nombre">
+        <span class="avatar" id="userAv"><img src="assets/mapas/dra-camille.webp" alt="Dra. Camille Rodriguez Laurent"></span>
         <div>
-          <b>Dra. Camille R.</b>
-          <span>Anestesiología · residente</span>
+          <b id="userName">Dra. Camille R.</b>
+          <span id="userSub">Anestesiología · residente</span>
         </div>
-      </div>
+      </button>
     </div>
   </aside>
 
@@ -110,6 +110,27 @@
   </div>
   <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
   <span class="lb-hint">Rueda para ampliar · arrastra para mover · Esc para cerrar</span>
+</div>
+
+<!-- bienvenida (primer acceso) -->
+<div class="wl" id="wl" aria-hidden="true">
+  <form class="wl-card" id="wlForm" role="dialog" aria-modal="true" aria-labelledby="wlT" autocomplete="off">
+    <span class="wl-mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#0E7C86"/>
+        <path d="M8 22.5h5.5l2.5-6 3.5 12 3-9 2.5 4.5H32" fill="none" stroke="#F7F3EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="wl-eye">Atlas Visual de Anestesiología</span>
+    <h2 id="wlT">Te damos la bienvenida</h2>
+    <p>Tu biblioteca de mapas mentales ya está lista. ¿Cómo te llamamos?</p>
+    <label class="wl-f">
+      <span>Tu nombre</span>
+      <input id="wlName" type="text" maxlength="40" placeholder="Ej.: Dra. Laura Gómez" required>
+    </label>
+    <button class="btn btn-primary wl-go" type="submit">Entrar a mi biblioteca</button>
+    <button class="wl-skip" id="wlSkip" type="button">Cancelar</button>
+  </form>
 </div>
 
 <div class="toasts" id="toasts"></div>
