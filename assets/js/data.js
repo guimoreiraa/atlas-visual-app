@@ -5,7 +5,7 @@
 window.VOLS = [
   { n: 1,  name: "Evaluación preanestésica y vía aérea", color: "#0E7C86" },
   { n: 2,  name: "Farmacología IV",          color: "#2F6E9E" },
-  { n: 3,  name: "Vía aérea",                color: "#7A5EA8" },
+  { n: 3,  name: "Monitorización y fisiología", color: "#7A5EA8" },
   { n: 4,  name: "Anestesia general",        color: "#B4562F" },
   { n: 5,  name: "Monitorización no invasiva", color: "#3E7D52" },
   { n: 6,  name: "Fluidos y cristaloides",   color: "#9A7B26" },
@@ -249,7 +249,88 @@ window.MAPS = [
 
   { id: "v02-p040", vol: 2, cat: "Farmacología", title: "Interacciones entre hipnóticos y opioides",
     desc: "Sinergia e isobologramas: menos de cada uno, más efecto juntos.",
-    tags: ["Sinergia", "Isobolograma", "TIVA"], file: "v02-p040" }
+    tags: ["Sinergia", "Isobolograma", "TIVA"], file: "v02-p040" },
+
+  /* ---- Volumen 03 · páginas 041–060 (agregadas el 02/12/2026) ---- */
+  { id: "v03-p041", vol: 3, cat: "Monitorización", title: "Monitorización estándar en anestesia",
+    desc: "Oxigenación, ventilación, circulación y temperatura: el anestesiólogo es el primer monitor.",
+    tags: ["Estándares", "Alarmas", "Capnografía"], file: "v03-p041" },
+
+  { id: "v03-p042", vol: 3, cat: "Monitorización", title: "Pulsioximetría: principios y limitaciones",
+    desc: "Luz roja e infrarroja, pletismografía, retraso e interferencias que engañan la lectura.",
+    tags: ["SpO₂", "Pletismografía", "Carboxihemoglobina"], file: "v03-p042" },
+
+  { id: "v03-p043", vol: 3, cat: "Monitorización", title: "Capnografía: la onda que confirma la ventilación",
+    desc: "Fases de la onda, patrones anormales y confirmación de la intubación.",
+    tags: ["EtCO₂", "Capnograma", "Intubación"], file: "v03-p043" },
+
+  { id: "v03-p044", vol: 3, cat: "ECG", title: "ECG perioperatorio: ritmo, isquemia y electrolitos",
+    desc: "Derivaciones DII y V5, segmento ST, potasio y artefactos del quirófano.",
+    tags: ["Derivaciones", "ST", "Hiperpotasemia"], file: "v03-p044" },
+
+  { id: "v03-p045", vol: 3, cat: "Monitorización", title: "Presión arterial: no invasiva e invasiva",
+    desc: "Manguito, catéter arterial, nivel del transductor y calidad de la onda.",
+    tags: ["PANI", "Línea arterial", "Transductor"], file: "v03-p045" },
+
+  { id: "v03-p046", vol: 3, cat: "Fisiología", title: "Gasto cardíaco y sus determinantes",
+    desc: "Frecuencia, precarga, contractilidad y poscarga en la curva de Frank-Starling.",
+    tags: ["Gasto cardíaco", "Frank-Starling", "Poscarga"], file: "v03-p046" },
+
+  { id: "v03-p047", vol: 3, cat: "Monitorización", title: "Respuesta a fluidos: monitorización dinámica",
+    desc: "¿Aumentará el gasto con volumen? Variación de presión de pulso y elevación de piernas.",
+    tags: ["VPP", "Precarga", "Elevación de piernas"], file: "v03-p047" },
+
+  { id: "v03-p048", vol: 3, cat: "Monitorización", title: "Acceso venoso central y presión venosa central",
+    desc: "Sitios, guía ecográfica, complicaciones e interpretación de la PVC.",
+    tags: ["CVC", "PVC", "Ecografía"], file: "v03-p048" },
+
+  { id: "v03-p049", vol: 3, cat: "Fisiología", title: "Ventilación y perfusión pulmonar",
+    desc: "Relación V/Q, espacio muerto, shunt y vasoconstricción hipóxica.",
+    tags: ["V/Q", "Shunt", "Espacio muerto"], file: "v03-p049" },
+
+  { id: "v03-p050", vol: 3, cat: "Fisiología", title: "Curva de disociación de la hemoglobina",
+    desc: "Desviaciones a derecha e izquierda, zona empinada y contenido de oxígeno.",
+    tags: ["Hemoglobina", "P50", "Contenido de O₂"], file: "v03-p050" },
+
+  { id: "v03-p051", vol: 3, cat: "General", title: "Ventilación mecánica intraoperatoria: modos",
+    desc: "Control por volumen o por presión, modos asistidos, presiones y alarmas.",
+    tags: ["Ventilación mecánica", "Presión meseta", "Modos"], file: "v03-p051" },
+
+  { id: "v03-p052", vol: 3, cat: "General", title: "Ventilación protectora y PEEP",
+    desc: "Volumen por peso ideal, PEEP, reclutamiento y presión de distensión.",
+    tags: ["PEEP", "Reclutamiento", "Atelectasia"], file: "v03-p052" },
+
+  { id: "v03-p053", vol: 3, cat: "Fisiología", title: "Gasometría arterial: lectura ácido-base",
+    desc: "pH, origen, compensación y anion gap en pasos ordenados.",
+    tags: ["Gasometría", "Anion gap", "Ácido-base"], file: "v03-p053" },
+
+  { id: "v03-p054", vol: 3, cat: "Monitorización", title: "Temperatura e hipotermia perioperatoria",
+    desc: "Redistribución, pérdidas de calor, consecuencias y prevención activa.",
+    tags: ["Hipotermia", "Temperatura central", "Calentamiento"], file: "v03-p054" },
+
+  { id: "v03-p055", vol: 3, cat: "Monitorización", title: "Profundidad anestésica: monitorización por EEG",
+    desc: "Índices de hipnosis, supresión, despertar intraoperatorio y delirio.",
+    tags: ["EEG", "BIS", "Despertar intraoperatorio"], file: "v03-p055" },
+
+  { id: "v03-p056", vol: 3, cat: "Fisiología", title: "Fisiología cerebral: flujo y autorregulación",
+    desc: "Presión de perfusión, autorregulación, CO₂ y presión intracraneal.",
+    tags: ["Flujo cerebral", "PIC", "Autorregulación"], file: "v03-p056" },
+
+  { id: "v03-p057", vol: 3, cat: "Fisiología", title: "Función renal y oliguria perioperatoria",
+    desc: "Prerrenal, renal o posrenal: buscar la causa antes de tratar el número.",
+    tags: ["Oliguria", "Lesión renal aguda", "Diuresis"], file: "v03-p057" },
+
+  { id: "v03-p058", vol: 3, cat: "Fluidos", title: "Fluidoterapia: cristaloides y coloides",
+    desc: "Compartimentos, glicocálix y el líquido correcto en el momento correcto.",
+    tags: ["Cristaloides", "Coloides", "Glicocálix"], file: "v03-p058" },
+
+  { id: "v03-p059", vol: 3, cat: "Fluidos", title: "Transfusión de hemoderivados",
+    desc: "Glóbulos rojos, plasma, plaquetas, seguridad y reacciones transfusionales.",
+    tags: ["Transfusión", "Hemoderivados", "Reacciones"], file: "v03-p059" },
+
+  { id: "v03-p060", vol: 3, cat: "Fisiología", title: "Coagulación y pruebas viscoelásticas",
+    desc: "Tromboelastografía, fibrinógeno y tratamiento dirigido del sangrado.",
+    tags: ["TEG", "ROTEM", "Fibrinógeno"], file: "v03-p060" }
 ];
 
 window.BONOS = [
