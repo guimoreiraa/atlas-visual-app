@@ -1,0 +1,643 @@
+/* ===========================================================
+   Atlas Visual de Anestesiología — app
+   =========================================================== */
+(function () {
+  "use strict";
+
+  var MAPS = window.MAPS, VOLS = window.VOLS, CATS = window.CATS, BONOS = window.BONOS;
+
+  var state = { view: "home", q: "", cat: "all", vol: null, id: null };
+  var favs;
+  try { favs = new Set(JSON.parse(localStorage.getItem("atlas.favs") || "[]")); }
+  catch (e) { favs = new Set(); }
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var volOf = function (n) { return VOLS.filter(function (v) { return v.n === n; })[0]; };
+  var byId = function (id) { return MAPS.filter(function (m) { return m.id === id; })[0]; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+
+  var ICON = {
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5-7.5 9.6-7.5 9.6z"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    left: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    dl: '<svg viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 18.5h16"/></svg>',
+    zoom: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/><path d="M11 8v6M8 11h6"/></svg>',
+    move: '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>',
+    file: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+    empty: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>'
+  };
+
+  /* ---------------- datos / filtros ---------------- */
+  function list() {
+    var q = state.q.trim().toLowerCase();
+    return MAPS.filter(function (m) {
+      if (state.vol && m.vol !== state.vol) return false;
+      if (state.cat !== "all" && m.cat !== state.cat) return false;
+      if (q) {
+        var hay = (m.title + " " + m.desc + " " + m.tags.join(" ") + " " + m.cat + " " + volOf(m.vol).name).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  /* ---------------- piezas ---------------- */
+  function cardHTML(m, i) {
+    var v = volOf(m.vol), on = favs.has(m.id);
+    return '<article class="card" data-card="' + m.id + '" style="animation-delay:' + Math.min(i * 22, 260) + 'ms">' +
+      '<div class="card-th">' +
+        '<img src="assets/mapas/th/' + m.file + '.webp" alt="' + esc(m.title) + '" loading="lazy">' +
+        '<span class="bdg"><i style="background:' + v.color + '"></i>VOL. ' + (m.vol < 10 ? "0" + m.vol : m.vol) + '</span>' +
+        '<button class="fav' + (on ? " is-on" : "") + '" data-fav="' + m.id + '" aria-label="Guardar en favoritos">' + ICON.heart + '</button>' +
+      '</div>' +
+      '<div class="card-b">' +
+        '<h3 class="card-t">' + esc(m.title) + '</h3>' +
+        '<div class="card-m"><span class="dot" style="background:' + v.color + '"></span>' + esc(m.cat) + '<span>· 1 pág.</span><span class="pill">PDF</span></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function gridHTML(arr) {
+    if (!arr.length) {
+      return '<div class="empty">' + ICON.empty + '<b>Ningún mapa con ese filtro</b><span>Prueba otra palabra o vuelve a “Todos los mapas”.</span></div>';
+    }
+    return '<div class="grid">' + arr.map(cardHTML).join("") + "</div>";
+  }
+
+  function heroHTML() {
+    return '<section class="hero">' +
+      '<div class="hero-txt">' +
+        '<span class="kicker">Atlas Visual de Anestesiología</span>' +
+        '<h1>Cada tema, una página.<br><em>Tu repaso en minutos.</em></h1>' +
+        '<p>+200 mapas mentales de anestesiología y cuidados perioperatorios, organizados por volumen. Léelos en el teléfono, proyéctalos en clase o imprímelos a color.</p>' +
+        '<div class="hero-stats">' +
+          '<div class="hs"><b>200+</b><span>Mapas mentales</span></div>' +
+          '<div class="hs"><b>10</b><span>Volúmenes</span></div>' +
+          '<div class="hs"><b>PDF</b><span>Alta resolución</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hero-deck">' +
+        '<img src="assets/mapas/th/03.webp" alt="">' +
+        '<img src="assets/mapas/th/02.webp" alt="">' +
+        '<img src="assets/mapas/th/19.webp" alt="">' +
+      '</div>' +
+    '</section>';
+  }
+
+  function chipsHTML() {
+    var all = '<button class="chip' + (state.cat === "all" ? " is-on" : "") + '" data-cat="all">Todos</button>';
+    return '<div class="filters">' + all + CATS.map(function (c) {
+      return '<button class="chip' + (state.cat === c ? " is-on" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join("") + "</div>";
+  }
+
+  /* ---------------- vistas ---------------- */
+  function viewHome() {
+    var arr = list();
+    var showHero = !state.q && state.cat === "all" && !state.vol;
+    var title = "Todos los mapas";
+    var sub = arr.length + " de +200 mapas · 10 volúmenes";
+    if (state.q) { title = 'Resultados para “' + esc(state.q) + '”'; sub = arr.length + (arr.length === 1 ? " mapa encontrado" : " mapas encontrados"); }
+    else if (state.vol) { var v = volOf(state.vol); title = "Volumen " + (state.vol < 10 ? "0" + state.vol : state.vol) + " · " + v.name; sub = v.count + " mapas en este volumen"; }
+    else if (state.cat !== "all") { title = state.cat; sub = arr.length + " mapas en esta categoría"; }
+
+    return (showHero ? heroHTML() : "") +
+      chipsHTML() +
+      '<div class="sec-h"><div><h2>' + title + '<span>' + sub + '</span></h2>' +
+      (state.vol || state.cat !== "all" || state.q ? '<p><button class="link" data-nav="home">Limpiar filtros</button></p>' : "") +
+      "</div></div>" +
+      gridHTML(arr);
+  }
+
+  function viewAll() {
+    state.cat = "all"; state.vol = null; state.q = "";
+    $("#q").value = "";
+    return '<div class="sec-h"><div><h2>Todos los mapas<span>' + MAPS.length + " mapas · " + VOLS.length + " volúmenes</span></h2></div></div>" + gridHTML(MAPS);
+  }
+
+  function viewFav() {
+    var arr = MAPS.filter(function (m) { return favs.has(m.id); });
+    return '<div class="sec-h"><div><h2>Tus favoritos<span>' + arr.length + " guardado" + (arr.length === 1 ? "" : "s") + '</span></h2>' +
+      '<p>Los mapas que marcas quedan aquí, listos para repasar antes de la guardia.</p></div></div>' +
+      (arr.length ? gridHTML(arr)
+        : '<div class="empty">' + ICON.heart + '<b>Todavía no guardaste ningún mapa</b><span>Toca el corazón en cualquier tarjeta para tenerlo a mano.</span></div>');
+  }
+
+  function bonoIcon(k) {
+    var P = {
+      flask: '<path d="M9 3h6"/><path d="M10 3v6L5 19a1 1 0 0 0 .9 1.5h12.2A1 1 0 0 0 19 19l-5-10V3"/><path d="M7.5 14h9"/>',
+      wave: '<path d="M3 12h3l2-6 3 12 3-8 2 4h5"/><circle cx="12" cy="12" r="9" opacity=".25"/>',
+      baby: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M9.5 7.5h.01M14.5 7.5h.01"/>',
+      alert: '<path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>'
+    };
+    return '<svg viewBox="0 0 24 24">' + (P[k] || P.flask) + "</svg>";
+  }
+
+  function viewBonus() {
+    return '<div class="sec-h"><div><h2>Bonos incluidos<span>4 guías complementarias</span></h2>' +
+      '<p>Vienen sin costo adicional en el Plan Completo. Se descargan desde la misma biblioteca.</p></div>' +
+      '<span class="pill pill-lg">VALOR TOTAL US$ 29.60 → GRATIS</span></div>' +
+      '<div class="bono-grid">' + BONOS.map(function (b, i) {
+        return '<article class="bono" style="animation-delay:' + i * 45 + 'ms">' +
+          '<div class="bono-top"><span class="bono-ic">' + bonoIcon(b.icon) + '</span><span class="bono-n">BONO #' + b.n + '</span></div>' +
+          '<h3>' + esc(b.title) + '</h3><p>' + esc(b.desc) + '</p>' +
+          '<div class="bono-f"><s>' + b.value + '</s><em>INCLUIDO EN EL PLAN COMPLETO</em></div>' +
+        '</article>';
+      }).join("") + "</div>";
+  }
+
+  function relHTML(m) {
+    var pool = MAPS.filter(function (x) { return x.id !== m.id && (x.vol === m.vol || x.cat === m.cat); }).slice(0, 3);
+    if (!pool.length) pool = MAPS.filter(function (x) { return x.id !== m.id; }).slice(0, 3);
+    return pool.map(function (x) {
+      return '<button class="rel" data-rel="' + x.id + '"><img src="assets/mapas/th/' + x.file + '.webp" alt="" loading="lazy"><div>' + esc(x.title) + "</div></button>";
+    }).join("");
+  }
+
+  function viewMap() {
+    var m = byId(state.id); if (!m) return viewHome();
+    var v = volOf(m.vol), on = favs.has(m.id);
+    var idx = MAPS.indexOf(m);
+    return '<div class="dt-top">' +
+        '<button class="back" data-back>' + ICON.back + 'Todos los mapas</button>' +
+        '<div class="dt-nav">' +
+          '<button class="btn btn-line" data-prev="' + (idx > 0 ? MAPS[idx - 1].id : "") + '">' + ICON.left + '</button>' +
+          '<button class="btn btn-line" data-next="' + (idx < MAPS.length - 1 ? MAPS[idx + 1].id : "") + '">' + ICON.right + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dt-grid">' +
+        '<div class="viewer">' +
+          '<div class="vw-top"><span>Mapa ' + m.id + " · página única · 1400 px</span>" +
+            '<div class="vw-tools"><button data-zoom="-">−</button><button data-zoom="+">+</button>' +
+            '<button data-lightbox="' + m.id + '">Ampliar</button></div></div>' +
+          '<div class="vw-stage" id="stage"><img id="stageImg" src="assets/mapas/' + m.file + '.webp" alt="' + esc(m.title) + '"></div>' +
+          '<div class="vw-hint">' + ICON.move + 'Rueda del mouse para ampliar · arrastra para mover</div>' +
+        '</div>' +
+        '<aside class="side-panel">' +
+          '<span class="dt-vol"><i style="background:' + v.color + '"></i>Vol. ' + (m.vol < 10 ? "0" + m.vol : m.vol) + ' · ' + esc(v.name) + '</span>' +
+          '<h1 class="dt-title">' + esc(m.title) + '</h1>' +
+          '<p class="dt-desc">' + esc(m.desc) + '</p>' +
+          '<div class="tags">' + m.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
+          '<div class="dt-actions">' +
+            '<button class="btn btn-primary" data-dl="' + m.id + '">' + ICON.dl + 'Descargar PDF</button>' +
+            '<button class="btn btn-soft" data-fav="' + m.id + '" data-fav-label="1">' + ICON.heart + (on ? "Quitar de favoritos" : "Guardar en favoritos") + '</button>' +
+          '</div>' +
+          '<div class="dt-note">' + ICON.file + 'PDF A4 · alta resolución · listo para imprimir</div>' +
+          '<div class="dt-related"><b>Del mismo volumen</b>' + relHTML(m) + '</div>' +
+        '</aside>' +
+      '</div>';
+  }
+
+  /* ---------------- render ---------------- */
+  function render() {
+    var host = $("#view");
+    if (state.view === "map") host.innerHTML = viewMap();
+    else if (state.view === "fav") host.innerHTML = viewFav();
+    else if (state.view === "bonus") host.innerHTML = viewBonus();
+    else if (state.view === "all") host.innerHTML = viewAll();
+    else host.innerHTML = viewHome();
+
+    $$(".nav-i").forEach(function (b) {
+      var k = b.getAttribute("data-nav");
+      b.classList.toggle("is-on", k === state.view || (state.view === "home" && k === "home"));
+    });
+    $("#favCount").textContent = favs.size;
+    $("#totCount").textContent = "+200";
+    document.title = state.view === "map" && byId(state.id) ? byId(state.id).title + " · Atlas Visual" : "Atlas Visual de Anestesiología · Biblioteca";
+    bindStage();
+  }
+
+  function resetViewport() { window.scrollTo({ top: 0, behavior: "auto" }); }
+
+  function go(nav) {
+    state.view = nav; state.id = null;
+    if (nav === "home") { state.cat = "all"; state.vol = null; state.q = ""; $("#q").value = ""; }
+    if (nav !== "map") resetViewport();
+    render();
+  }
+
+  function openMap(id) {
+    if (!id) return;
+    state.view = "map"; state.id = id; resetViewport(); render();
+  }
+
+  /* ---------------- zoom del visor ---------------- */
+  var pan = { x: 0, y: 0, z: 1 };
+  function bindStage() {
+    var stage = $("#stage"), img = $("#stageImg");
+    if (!stage || !img) return;
+    pan = { x: 0, y: 0, z: 1 };
+    img.style.transform = "translate(0,0) scale(1)";
+
+    var paint = function () {
+      img.style.transform = "translate(" + pan.x + "px," + pan.y + "px) scale(" + pan.z + ")";
+      stage.classList.toggle("is-zoom", pan.z > 1.001);
+    };
+    var clampZ = function (z) { return Math.max(1, Math.min(4.5, z)); };
+    var zoomAt = function (z, cx, cy) {
+      var r = stage.getBoundingClientRect();
+      var px = (cx === undefined ? r.width / 2 : cx - r.left) - r.width / 2;
+      var py = (cy === undefined ? r.height / 2 : cy - r.top) - r.height / 2;
+      var ratio = clampZ(z) / pan.z;
+      pan.x = px - (px - pan.x) * ratio;
+      pan.y = py - (py - pan.y) * ratio;
+      pan.z = clampZ(z);
+      if (pan.z === 1) { pan.x = 0; pan.y = 0; }
+      paint();
+    };
+
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoomAt(pan.z * (e.deltaY < 0 ? 1.16 : 1 / 1.16), e.clientX, e.clientY);
+    }, { passive: false });
+
+    var drag = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (pan.z <= 1) return;
+      drag = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+      stage.setPointerCapture(e.pointerId);
+      stage.style.cursor = "grabbing";
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      pan.x = e.clientX - drag.x; pan.y = e.clientY - drag.y; paint();
+    });
+    stage.addEventListener("pointerup", function () {
+      drag = null; stage.style.cursor = pan.z > 1 ? "grab" : "zoom-in";
+    });
+    stage.addEventListener("dblclick", function (e) {
+      zoomAt(pan.z > 1 ? 1 : 2.2, e.clientX, e.clientY);
+    });
+    stage._zoomAt = zoomAt;
+  }
+
+  document.addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest("[data-zoom]"))) {
+      var st = $("#stage"), img = $("#stageImg"); if (!st) return;
+      var k = t.getAttribute("data-zoom"), z = pan.z;
+      if (k === "0") { pan = { x: 0, y: 0, z: 1 }; }
+      else { var nz = Math.max(1, Math.min(4.5, k === "+" ? z * 1.35 : z / 1.35)); pan.z = nz; if (nz === 1) { pan.x = 0; pan.y = 0; } }
+      img.style.transform = "translate(" + pan.x + "px," + pan.y + "px) scale(" + pan.z + ")";
+      st.classList.toggle("is-zoom", pan.z > 1);
+      return;
+    }
+  });
+
+  /* ---------------- lightbox ---------------- */
+  var lb = { z: 1, x: 0, y: 0 };
+  function openLB(id) {
+    var m = byId(id); if (!m) return;
+    $("#lbImg").src = "assets/mapas/" + m.file + ".webp";
+    $("#lbImg").alt = m.title;
+    $("#lbT").textContent = m.title;
+    lb = { z: 1, x: 0, y: 0 };
+    paintLB();
+    $("#lb").classList.add("is-on");
+    $("#lb").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLB() {
+    $("#lb").classList.remove("is-on");
+    $("#lb").setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  function paintLB() {
+    $("#lbImg").style.transform = "translate(" + lb.x + "px," + lb.y + "px) scale(" + lb.z + ")";
+    $("#lbStage").classList.toggle("is-zoom", lb.z > 1.001);
+    $("#lbStage").style.cursor = lb.z > 1 ? "grab" : "zoom-in";
+  }
+  function zoomLB(z, cx, cy) {
+    var stage = $("#lbStage"), r = stage.getBoundingClientRect();
+    var px = (cx === undefined ? r.width / 2 : cx - r.left) - r.width / 2;
+    var py = (cy === undefined ? r.height / 2 : cy - r.top) - r.height / 2;
+    var nz = Math.max(1, Math.min(4.5, z)), ratio = nz / lb.z;
+    lb.x = px - (px - lb.x) * ratio;
+    lb.y = py - (py - lb.y) * ratio;
+    lb.z = nz;
+    if (nz === 1) { lb.x = 0; lb.y = 0; }
+    paintLB();
+  }
+  function bindLB() {
+    var stage = $("#lbStage");
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoomLB(lb.z * (e.deltaY < 0 ? 1.16 : 1 / 1.16), e.clientX, e.clientY);
+    }, { passive: false });
+    var drag = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (lb.z <= 1) return;
+      drag = { x: e.clientX - lb.x, y: e.clientY - lb.y };
+      stage.setPointerCapture(e.pointerId); stage.style.cursor = "grabbing";
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      lb.x = e.clientX - drag.x; lb.y = e.clientY - drag.y; paintLB();
+    });
+    stage.addEventListener("pointerup", function () { drag = null; paintLB(); });
+    stage.addEventListener("dblclick", function (e) { zoomLB(lb.z > 1 ? 1 : 2.2, e.clientX, e.clientY); });
+    $("#lbX").addEventListener("click", closeLB);
+    $$("[data-lbz]").forEach(function (b) {
+      b.addEventListener("click", function (k) {
+        var v = b.getAttribute("data-lbz");
+        zoomLB(v === "0" ? 1 : lb.z * (v === "+" ? 1.35 : 1 / 1.35));
+      });
+    });
+    $("#lb").addEventListener("click", function (e) { if (e.target === $("#lb") || e.target === stage) { if (lb.z <= 1) closeLB(); } });
+  }
+
+  /* ---------------- toasts ---------------- */
+  function toast(text, kind) {
+    var box = $("#toasts");
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.innerHTML = (kind === "load" ? '<span class="sp"></span>' : '<span class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>') + "<span>" + esc(text) + "</span>";
+    box.appendChild(el);
+    if (kind !== "load") {
+      setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 260); }, 2200);
+    }
+    return el;
+  }
+
+  function download(id) {
+    var m = byId(id); if (!m) return;
+    var t = toast("Preparando «" + m.title.slice(0, 28) + "…»", "load");
+    setTimeout(function () {
+      t.remove();
+      toast("PDF descargado · 3,4 MB");
+    }, 850);
+  }
+
+  /* ---------------- favoritos ---------------- */
+  function toggleFav(id) {
+    var m = byId(id); if (!m) return;
+    if (favs.has(id)) { favs.delete(id); toast("Quitado de favoritos"); }
+    else { favs.add(id); toast("Guardado en favoritos"); }
+    try { localStorage.setItem("atlas.favs", JSON.stringify(Array.from(favs))); } catch (e) {}
+    $$('[data-fav="' + id + '"]').forEach(function (b) {
+      b.classList.toggle("is-on", favs.has(id));
+      if (b.hasAttribute("data-fav-label")) {
+        var txt = favs.has(id) ? "Quitar de favoritos" : "Guardar en favoritos";
+        b.innerHTML = ICON.heart + txt;
+      }
+    });
+    $("#favCount").textContent = favs.size;
+    if (state.view === "fav") render();
+  }
+
+  /* ---------------- interacciones globales ---------------- */
+  document.addEventListener("click", function (e) {
+    var el;
+    if ((el = e.target.closest("[data-fav]"))) { e.stopPropagation(); toggleFav(el.getAttribute("data-fav")); return; }
+    if ((el = e.target.closest("[data-card]"))) { openMap(el.getAttribute("data-card")); return; }
+    if ((el = e.target.closest("[data-rel]"))) { openMap(el.getAttribute("data-rel")); return; }
+    if ((el = e.target.closest("[data-lightbox]"))) { openLB(el.getAttribute("data-lightbox")); return; }
+    if ((el = e.target.closest("[data-dl]"))) { download(el.getAttribute("data-dl")); return; }
+    if ((el = e.target.closest("[data-dl-all]"))) {
+      toast("Preparando los 19 PDFs…", "load");
+      setTimeout(function () { $$(".toast").forEach(function (t) { t.remove(); }); toast("19 PDFs listos · descarga iniciada"); }, 1000);
+      return;
+    }
+    if ((el = e.target.closest("[data-back]"))) { state.view = "home"; state.id = null; render(); resetViewport(); return; }
+    if ((el = e.target.closest("[data-prev]"))) { openMap(el.getAttribute("data-prev")); return; }
+    if ((el = e.target.closest("[data-next]"))) { openMap(el.getAttribute("data-next")); return; }
+    if ((el = e.target.closest("[data-cat]"))) { state.cat = el.getAttribute("data-cat"); state.vol = null; state.view = "home"; state.id = null; render(); return; }
+    if ((el = e.target.closest("[data-vol]"))) {
+      var n = parseInt(el.getAttribute("data-vol"), 10);
+      state.vol = n; state.cat = "all"; state.view = "home"; state.id = null; render(); resetViewport(); return;
+    }
+    if ((el = e.target.closest("[data-nav]"))) { go(el.getAttribute("data-nav")); return; }
+    if ((el = e.target.closest("[data-demo]"))) { startDemo(); return; }
+  });
+
+  $("#q").addEventListener("input", function (e) {
+    state.q = e.target.value;
+    if (state.view !== "home") state.view = "home";
+    state.vol = null;
+    render();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
+    if (e.key === "Escape") {
+      if ($("#lb").classList.contains("is-on")) closeLB();
+      else if (demo.running) stopDemo();
+      else if (state.view === "map") { state.view = "all"; render(); resetViewport(); }
+      else if (state.view !== "home") go("home");
+    }
+    if (state.view === "map" && !e.target.closest("input")) {
+      var i = MAPS.indexOf(byId(state.id));
+      if (e.key === "ArrowRight" && MAPS[i + 1]) openMap(MAPS[i + 1].id);
+      if (e.key === "ArrowLeft" && MAPS[i - 1]) openMap(MAPS[i - 1].id);
+    }
+  });
+
+  /* ---------------- volúmenes en la barra lateral ---------------- */
+  function renderVols() {
+    $("#volList").innerHTML = VOLS.map(function (v) {
+      return '<button class="vol" data-vol="' + v.n + '"><i style="background:' + v.color + '"></i><b>' +
+        (v.n < 10 ? "0" + v.n : v.n) + '</b><span>' + esc(v.name) + '</span><em>' + v.count + '</em></button>';
+    }).join("");
+  }
+  function syncVols() {
+    $$(".vol").forEach(function (b) { b.classList.toggle("is-on", state.view === "home" && state.vol === +b.getAttribute("data-vol")); });
+  }
+  var _render = render;
+  render = function () { _render(); syncVols(); };
+
+  /* ===========================================================
+     MODO DEMO — recorrido automático con cursor animado
+     =========================================================== */
+  var demo = { running: false, token: 0, cursor: null };
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  function ensureCursor() {
+    if (demo.cursor) return demo.cursor;
+    var c = document.createElement("div");
+    c.className = "dc";
+    c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 2.5 19.2 11l-6.4 1.9L9.6 19.4z" fill="#ffffff" stroke="#122229" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+    c.style.transform = "translate3d(" + (window.innerWidth * 0.55) + "px," + (window.innerHeight * 0.55) + "px,0)";
+    document.body.appendChild(c);
+    demo.cursor = c;
+    return c;
+  }
+
+  function cursorXY() {
+    var c = demo.cursor; if (!c) return { x: 0, y: 0 };
+    var r = c.getBoundingClientRect(); return { x: r.left, y: r.top };
+  }
+
+  function mkRipple(x, y) {
+    var d = document.createElement("i");
+    d.className = "dr";
+    d.style.left = "0px"; d.style.top = "0px";
+    d.style.transform = "translate(" + x + "px," + y + "px)";
+    demo.cursor.appendChild(d);
+    setTimeout(function () { d.remove(); }, 620);
+  }
+
+  function moveTo(el, cb) {
+    return new Promise(function (res) {
+      if (!el) return res(false);
+      var r = el.getBoundingClientRect();
+      if (r.top < 80 || r.bottom > window.innerHeight - 60) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        setTimeout(function () { place(); }, 380);
+      } else place();
+      function place() {
+        var rr = el.getBoundingClientRect();
+        var x = rr.left + Math.min(rr.width / 2, 160);
+        var y = rr.top + rr.height / 2;
+        ensureCursor().style.transform = "translate3d(" + x + "px," + y + "px,0)";
+        setTimeout(function () { res(true); }, 580);
+      }
+    });
+  }
+
+  function clickEl(el) {
+    return moveTo(el).then(function (ok) {
+      if (!ok) throw "abort";
+      var r = el.getBoundingClientRect();
+      var c = cursorXY();
+      mkRipple(r.left + Math.min(r.width / 2, 160) - c.x, r.top + r.height / 2 - c.y);
+      return sleep(120).then(function () { el.click(); return sleep(160); });
+    });
+  }
+
+  function typeInto(input, text, tok) {
+    input.focus();
+    return text.split("").reduce(function (p, ch) {
+      return p.then(function () {
+        if (tok !== demo.token) throw "abort";
+        input.value += ch;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return sleep(58 + Math.random() * 55);
+      });
+    }, Promise.resolve());
+  }
+
+  function scrollBy(px, ms) {
+    var start = window.scrollY, t0 = performance.now();
+    var dur = ms || 700;
+    return new Promise(function (res) {
+      function fr(t) {
+        var p = Math.min(1, (t - t0) / dur);
+        var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        window.scrollTo(0, start + px * e);
+        if (p < 1) requestAnimationFrame(fr); else res();
+      }
+      requestAnimationFrame(fr);
+    });
+  }
+
+  function resetDemo() {
+    state.view = "home"; state.id = null; state.q = ""; state.cat = "all"; state.vol = null;
+    $("#q").value = ""; resetViewport(); render();
+  }
+
+  function demoCycle(tok) {
+    var step = function (ms) { return sleep(ms).then(function () { if (tok !== demo.token) throw "abort"; }); };
+    return Promise.resolve()
+      .then(function () { resetDemo(); return step(700); })
+
+      // 1 · buscar
+      .then(function () { return moveTo($("#q")); })
+      .then(function () { return clickEl($("#q")); })
+      .then(function () { return step(250); })
+      .then(function () { return typeInto($("#q"), "vía aérea", tok); })
+      .then(function () { return step(900); })
+
+      // 2 · abrir un mapa
+      .then(function () { return clickEl($(".card")); })
+      .then(function () { return step(1200); })
+
+      // 3 · acercar
+      .then(function () { return clickEl($('[data-zoom="+"]')); })
+      .then(function () { return step(420); })
+      .then(function () { return clickEl($('[data-zoom="+"]')); })
+      .then(function () { return step(1100); })
+
+      // 4 · pantalla completa
+      .then(function () { return clickEl($("[data-lightbox]")); })
+      .then(function () { return step(900); })
+      .then(function () { return clickEl($('[data-lbz="+"]')); })
+      .then(function () { return step(1500); })
+      .then(function () { closeLB(); return step(700); })
+
+      // 5 · favorito
+      .then(function () { return clickEl($('[data-fav-label]')); })
+      .then(function () { return step(800); })
+
+      // 6 · atrás, limpiar y otra categoría
+      .then(function () { return clickEl($("[data-back]")); })
+      .then(function () { return step(800); })
+      .then(function () { return clickEl($(".link")); })
+      .then(function () { return step(700); })
+      .then(function () { return clickEl($('[data-cat="Farmacología"]')); })
+      .then(function () { return step(1000); })
+      .then(function () { return scrollBy(240, 700); })
+      .then(function () { return step(500); })
+      .then(function () { return clickEl($$(".card")[1] || $(".card")); })
+      .then(function () { return step(1400); })
+
+      // 7 · bonos
+      .then(function () { return clickEl($(".back")); })
+      .then(function () { return step(600); })
+      .then(function () { return clickEl($('[data-nav="bonus"]')); })
+      .then(function () { return step(1400); })
+      .then(function () { return scrollBy(280, 800); })
+      .then(function () { return step(1100); })
+
+      // 8 · volver
+      .then(function () { return clickEl($('[data-nav="all"]')); })
+      .then(function () { return step(900); })
+      .then(function () { return clickEl($('[data-nav="home"]')); })
+      .then(function () { return step(800); });
+  }
+
+  function loopDemo(tok) {
+    if (tok !== demo.token) return;
+    demoCycle(tok).then(function () {
+      if (tok !== demo.token) return;
+      loopDemo(tok);
+    }).catch(function (err) {
+      if (err !== "abort" && tok === demo.token) {
+        console.warn("demo:", err);
+        setTimeout(function () { loopDemo(tok); }, 1200);
+      }
+    });
+  }
+
+  function startDemo() {
+    if (demo.running) return;
+    demo.running = true;
+    demo.token++;
+    document.body.classList.add("is-demo");
+    ensureCursor();
+    toast("Recorrido automático · Esc para salir");
+    loopDemo(demo.token);
+  }
+
+  function stopDemo() {
+    demo.running = false;
+    demo.token++;
+    document.body.classList.remove("is-demo");
+    if (demo.cursor) { demo.cursor.remove(); demo.cursor = null; }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "d" || e.key === "D") && !e.target.closest("input") && !demo.running) startDemo();
+  });
+
+  /* ---------------- arranque ---------------- */
+  renderVols();
+  render();
+  bindLB();
+
+  var params = new URLSearchParams(location.search);
+  if (params.has("demo")) setTimeout(startDemo, 900);
+  if (params.has("map")) openMap(params.get("map"));
+  window.AtlasApp = { startDemo: startDemo, stopDemo: stopDemo, state: state };
+})();
