@@ -1,5 +1,8 @@
 # Atlas Visual de Anestesiología — app web (MVP)
 
+**No ar:** https://atlas-visual-app.vercel.app · **Embed:** https://atlas-visual-app.vercel.app/embed.html
+**Repo:** https://github.com/guimoreiraa/atlas-visual-app (todo push na `main` publica automático na Vercel)
+
 App web da biblioteca de mapas mentais, feito para gravar a demo da mini-VSL.
 Funciona **offline**, sem instalar nada e sem build.
 
