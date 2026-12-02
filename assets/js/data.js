@@ -85,10 +85,6 @@ window.MAPS = [
     desc: "Hipermetabolismo, signos tempranos y reconocimiento.",
     tags: ["HM", "Dantroleno", "Halogenados"], file: "19" },
 
-  { id: "20", vol: 4, cat: "General", title: "Anestesia balanceada: componentes e integración",
-    desc: "Hipnosis, analgesia, relajación y el porqué de cada componente.",
-    tags: ["Hipnosis", "Analgesia", "Relajación"], file: "20" },
-
   /* ---- Volumen 01 · páginas 001–020 (agregadas el 02/12/2026) ---- */
   { id: "v01-p001", vol: 1, cat: "Preoperatorio", title: "Evaluación preanestésica: objetivos y estructura",
     desc: "Historia, examen, riesgo y plan: del paciente al plan anestésico individualizado.",
@@ -330,7 +326,88 @@ window.MAPS = [
 
   { id: "v03-p060", vol: 3, cat: "Fisiología", title: "Coagulación y pruebas viscoelásticas",
     desc: "Tromboelastografía, fibrinógeno y tratamiento dirigido del sangrado.",
-    tags: ["TEG", "ROTEM", "Fibrinógeno"], file: "v03-p060" }
+    tags: ["TEG", "ROTEM", "Fibrinógeno"], file: "v03-p060" },
+
+  /* ---- Volumen 04 · páginas 061–080 (agregadas el 02/12/2026) ---- */
+  { id: "v04-p061", vol: 4, cat: "General", title: "Componentes de la anestesia general",
+    desc: "Hipnosis, analgesia, inmovilidad y control autonómico: cada uno se evalúa por separado.",
+    tags: ["Hipnosis", "Analgesia", "Inmovilidad"], file: "v04-p061" },
+
+  { id: "v04-p062", vol: 4, cat: "General", title: "Anestesia balanceada: componentes e integración",
+    desc: "Combinar agentes según el objetivo: la inmovilidad no demuestra hipnosis ni analgesia.",
+    tags: ["Anestesia balanceada", "Componentes", "Integración"], file: "v04-p062" },
+
+  { id: "v04-p063", vol: 4, cat: "General", title: "Preparación del quirófano y verificación del equipo",
+    desc: "Máquina, aspiración, vía aérea, monitores y fármacos listos antes de que entre el paciente.",
+    tags: ["Checklist", "Máquina", "Aspiración"], file: "v04-p063" },
+
+  { id: "v04-p064", vol: 4, cat: "General", title: "Máquina de anestesia y circuito circular",
+    desc: "Suministro de gases, vaporizador, válvulas unidireccionales y absorbente de CO₂.",
+    tags: ["Máquina", "Vaporizador", "Absorbente"], file: "v04-p064" },
+
+  { id: "v04-p065", vol: 4, cat: "General", title: "Inducción intravenosa: secuencia y cuidados",
+    desc: "Monitorizar, preoxigenar, inducir, ventilar e intubar con seguridad.",
+    tags: ["Inducción", "Preoxigenación", "Hipotensión"], file: "v04-p065" },
+
+  { id: "v04-p066", vol: 4, cat: "Vía aérea", title: "Inducción de secuencia rápida",
+    desc: "Asegurar la vía aérea con estómago lleno: preparación, secuencia y presión cricoidea.",
+    tags: ["ISR", "Estómago lleno", "Presión cricoidea"], file: "v04-p066" },
+
+  { id: "v04-p067", vol: 4, cat: "General", title: "Inducción inhalatoria",
+    desc: "Dormir respirando: sevoflurano, fase de excitación y laringoespasmo.",
+    tags: ["Sevoflurano", "Pediatría", "Laringoespasmo"], file: "v04-p067" },
+
+  { id: "v04-p068", vol: 4, cat: "Farmacología", title: "Anestésicos inhalados: CAM y propiedades",
+    desc: "Potencia, solubilidad sangre-gas y factores que reducen la CAM.",
+    tags: ["CAM", "Solubilidad", "Halogenados"], file: "v04-p068" },
+
+  { id: "v04-p069", vol: 4, cat: "Farmacología", title: "Sevoflurano y desflurano",
+    desc: "Dos halogenados de uso actual: vía aérea, despertar e impacto ambiental.",
+    tags: ["Sevoflurano", "Desflurano", "Impacto ambiental"], file: "v04-p069" },
+
+  { id: "v04-p070", vol: 4, cat: "Farmacología", title: "Óxido nitroso",
+    desc: "Analgesia rápida con limitaciones: espacios cerrados, hipoxia por difusión y vitamina B12.",
+    tags: ["N₂O", "Neumotórax", "Hipoxia por difusión"], file: "v04-p070" },
+
+  { id: "v04-p071", vol: 4, cat: "General", title: "Anestesia intravenosa total y perfusión controlada por objetivo",
+    desc: "Mantener la anestesia sin gases: bombas TCI, ventajas y riesgos de la línea.",
+    tags: ["TIVA", "TCI", "Propofol"], file: "v04-p071" },
+
+  { id: "v04-p072", vol: 4, cat: "General", title: "Posicionamiento del paciente y prevención de lesiones",
+    desc: "Nervios, ojos y puntos de presión en supino, prono, lateral y litotomía.",
+    tags: ["Posición", "Lesión nerviosa", "Prono"], file: "v04-p072" },
+
+  { id: "v04-p073", vol: 4, cat: "General", title: "Mantenimiento: ajustar la anestesia al estímulo",
+    desc: "La cirugía no estimula siempre igual: signos de plano superficial y anticipación.",
+    tags: ["Mantenimiento", "Estímulo", "Profundidad"], file: "v04-p073" },
+
+  { id: "v04-p074", vol: 4, cat: "General", title: "Laparoscopia: efectos del neumoperitoneo",
+    desc: "Respiración, absorción de CO₂, circulación, posición y complicaciones.",
+    tags: ["Neumoperitoneo", "Trendelenburg", "CO₂"], file: "v04-p074" },
+
+  { id: "v04-p075", vol: 4, cat: "General", title: "Anestesia ambulatoria",
+    desc: "Selección, técnica de corta duración, analgesia y criterios de alta el mismo día.",
+    tags: ["Ambulatoria", "Alta", "Selección"], file: "v04-p075" },
+
+  { id: "v04-p076", vol: 4, cat: "Vía aérea", title: "Despertar y extubación",
+    desc: "Criterios, extubación despierto o profunda y plan de rescate.",
+    tags: ["Extubación", "Laringoespasmo", "Bloqueo residual"], file: "v04-p076" },
+
+  { id: "v04-p077", vol: 4, cat: "General", title: "Recuperación postanestésica: vigilancia y alta",
+    desc: "Traspaso estructurado, complicaciones frecuentes, escalas y criterios de alta.",
+    tags: ["URPA", "Traspaso", "Escalas"], file: "v04-p077" },
+
+  { id: "v04-p078", vol: 4, cat: "General", title: "Retraso del despertar",
+    desc: "Fármacos, causas metabólicas y neurológicas: buscar la causa de forma ordenada.",
+    tags: ["Despertar", "Hipoglucemia", "Bloqueo residual"], file: "v04-p078" },
+
+  { id: "v04-p079", vol: 4, cat: "General", title: "Delirio postoperatorio",
+    desc: "Factores de riesgo, formas hiperactiva e hipoactiva y prevención.",
+    tags: ["Delirio", "Anciano", "Prevención"], file: "v04-p079" },
+
+  { id: "v04-p080", vol: 4, cat: "General", title: "Seguridad en anestesia: listas de verificación y factores humanos",
+    desc: "Lista quirúrgica, comunicación, etiquetado de fármacos y manejo de crisis.",
+    tags: ["Seguridad", "Checklist", "Factores humanos"], file: "v04-p080" }
 ];
 
 window.BONOS = [
