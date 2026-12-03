@@ -8,11 +8,11 @@ window.VOLS = [
   { n: 3,  name: "Monitorización y fisiología", color: "#7A5EA8" },
   { n: 4,  name: "Anestesia general",        color: "#B4562F" },
   { n: 5,  name: "Anestésicos locales",       color: "#3E7D52" },
-  { n: 6,  name: "Crisis intraoperatorias", color: "#9A7B26" },
+  { n: 6,  name: "Crisis intraoperatorias", color: "#8A6D1E" },
   { n: 7,  name: "Anestesia obstétrica",      color: "#185D6B" },
-  { n: 8,  name: "Regional y dolor",         color: "#8A4B6B" },
+  { n: 8,  name: "Anestesia regional",       color: "#8A4B6B" },
   { n: 9,  name: "Poblaciones especiales",   color: "#A33A3A" },
-  { n: 10, name: "Próximamente",             color: "#4A5A78" }
+  { n: 10, name: "Dolor y recuperación",           color: "#4A5A78" }
 ];
 
 window.CATS = [
@@ -63,12 +63,6 @@ window.MAPS = [
   { id: "16", vol: 3, cat: "Fluidos", title: "Cristaloides: distribución y composición",
     desc: "Composición, distribución y qué cristaloide elegir.",
     tags: ["Fisiológico", "Balanceado", "Volemia"], file: "16" },
-
-
-  { id: "18", vol: 8, cat: "Dolor", title: "Dolor agudo: intensidad, función y mecanismo",
-    desc: "Intensidad, función y mecanismo: no todo dolor es igual.",
-    tags: ["EVA", "Multimodal", "Mecanismo"], file: "18" },
-
 
   /* ---- Volumen 01 · páginas 001–020 (agregadas el 02/12/2026) ---- */
   { id: "v01-p001", vol: 1, cat: "Preoperatorio", title: "Evaluación preanestésica: objetivos y estructura",
@@ -702,7 +696,69 @@ window.MAPS = [
     tags: ["Quemados", "Inhalación", "Hiperpotasemia"], file: "v09-p179" },
   { id: "v09-p180", vol: 9, cat: "General", title: "Anestesia fuera del quirófano",
     desc: "Endoscopia, radiología y resonancia: los mismos estándares, capnografía y un plan para pedir ayuda.",
-    tags: ["Sedación", "Resonancia", "Capnografía"], file: "v09-p180" }
+    tags: ["Sedación", "Resonancia", "Capnografía"], file: "v09-p180" },
+
+  /* ---- Volumen 10 · páginas 181–200 (agregadas el 03/12/2026) ---- */
+  { id: "v10-p181", vol: 10, cat: "Dolor", title: "Dolor agudo: intensidad, función y mecanismo",
+    desc: "El dolor al moverse, toser o respirar dice más que un único número en reposo.",
+    tags: ["Evaluación", "Función", "Nociceptor"], file: "v10-p181" },
+  { id: "v10-p182", vol: 10, cat: "Dolor", title: "Fisiología del dolor: la vía nociceptiva",
+    desc: "Transducción, transmisión, modulación y percepción: dónde actúa cada analgésico.",
+    tags: ["Nociceptor", "Asta dorsal", "Vía descendente"], file: "v10-p182" },
+  { id: "v10-p183", vol: 10, cat: "Dolor", title: "Sensibilización periférica y central",
+    desc: "Por qué el dolor se amplifica: hiperalgesia, alodinia y el papel del receptor NMDA.",
+    tags: ["Hiperalgesia", "Alodinia", "NMDA"], file: "v10-p183" },
+  { id: "v10-p184", vol: 10, cat: "Dolor", title: "Evaluación del dolor: escalas y función",
+    desc: "Escalas numéricas, visuales y conductuales, en reposo y en movimiento, con reevaluación.",
+    tags: ["Escalas", "Función", "Reevaluación"], file: "v10-p184" },
+  { id: "v10-p185", vol: 10, cat: "Dolor", title: "Analgesia multimodal: principios",
+    desc: "Combina fármacos y técnicas en distintos puntos de la vía del dolor para usar menos opioides.",
+    tags: ["Multimodal", "Bloqueos", "Opioides de rescate"], file: "v10-p185" },
+  { id: "v10-p186", vol: 10, cat: "Farmacología", title: "Paracetamol",
+    desc: "Base de la analgesia: ventajas, vías, dosis máxima y precaución en hepatopatía.",
+    tags: ["Analgésico", "Hígado", "Dosis máxima"], file: "v10-p186" },
+  { id: "v10-p187", vol: 10, cat: "Farmacología", title: "Antiinflamatorios no esteroideos",
+    desc: "Inhibición de la ciclooxigenasa, selectivos COX-2 y riesgos renal, digestivo y cardiovascular.",
+    tags: ["AINE", "COX-2", "Riesgo renal"], file: "v10-p187" },
+  { id: "v10-p188", vol: 10, cat: "Farmacología", title: "Coadyuvantes analgésicos",
+    desc: "Ketamina, lidocaína intravenosa, dexametasona, agonistas alfa-2 y gabapentinoides.",
+    tags: ["Ketamina", "Lidocaína", "Dexmedetomidina"], file: "v10-p188" },
+  { id: "v10-p189", vol: 10, cat: "Dolor", title: "Analgesia controlada por el paciente",
+    desc: "Bolo, intervalo de bloqueo y límite máximo, con vigilancia de la sedación y la respiración.",
+    tags: ["PCA", "Bomba", "Vigilancia"], file: "v10-p189" },
+  { id: "v10-p190", vol: 10, cat: "Dolor", title: "Opioides tras la cirugía: uso seguro y retirada",
+    desc: "La menor dosis durante el menor tiempo, con un plan de reducción desde el inicio.",
+    tags: ["Opioides", "Sedación", "Retirada"], file: "v10-p190" },
+  { id: "v10-p191", vol: 10, cat: "Dolor", title: "Opioides neuroaxiales",
+    desc: "Liposolubles e hidrosolubles, efectos adversos y depresión respiratoria tardía con morfina.",
+    tags: ["Morfina", "Fentanilo", "Depresión respiratoria"], file: "v10-p191" },
+  { id: "v10-p192", vol: 10, cat: "Dolor", title: "Dolor postoperatorio persistente",
+    desc: "Cirugías y pacientes de riesgo, componente neuropático y prevención desde el dolor agudo.",
+    tags: ["Dolor crónico", "Neuropático", "Prevención"], file: "v10-p192" },
+  { id: "v10-p193", vol: 10, cat: "Dolor", title: "Dolor en el niño",
+    desc: "Escalas según la edad, dosis por peso, anestesia regional y medidas no farmacológicas.",
+    tags: ["Pediatría", "Escalas", "Dosis por peso"], file: "v10-p193" },
+  { id: "v10-p194", vol: 10, cat: "Dolor", title: "Dolor en el anciano y en el deterioro cognitivo",
+    desc: "Escalas conductuales, fármacos adaptados y la relación entre dolor, opioides y delirio.",
+    tags: ["Anciano", "Demencia", "Delirio"], file: "v10-p194" },
+  { id: "v10-p195", vol: 10, cat: "General", title: "Recuperación intensificada tras la cirugía",
+    desc: "Medidas coordinadas antes, durante y después de la cirugía para una recuperación más rápida.",
+    tags: ["ERAS", "Movilización", "Protocolo"], file: "v10-p195" },
+  { id: "v10-p196", vol: 10, cat: "Preoperatorio", title: "Prehabilitación",
+    desc: "Ejercicio, nutrición, apoyo psicológico y hábitos en las semanas previas a la cirugía.",
+    tags: ["Ejercicio", "Nutrición", "Optimización"], file: "v10-p196" },
+  { id: "v10-p197", vol: 10, cat: "General", title: "Complicaciones pulmonares postoperatorias: prevención",
+    desc: "Factores de riesgo, ventilación protectora, analgesia para toser y movilización precoz.",
+    tags: ["Atelectasia", "Ventilación protectora", "Fisioterapia"], file: "v10-p197" },
+  { id: "v10-p198", vol: 10, cat: "General", title: "Retención urinaria postoperatoria",
+    desc: "Factores de riesgo, signos, ecografía vesical y sondaje intermitente.",
+    tags: ["Vejiga", "Ecografía", "Sondaje"], file: "v10-p198" },
+  { id: "v10-p199", vol: 10, cat: "General", title: "Alta a domicilio y analgesia en casa",
+    desc: "Criterios de alta, plan analgésico, instrucciones por escrito y signos de alarma.",
+    tags: ["Alta", "Signos de alarma", "Seguimiento"], file: "v10-p199" },
+  { id: "v10-p200", vol: 10, cat: "General", title: "Medir la recuperación: resultados que importan al paciente",
+    desc: "Más allá de las complicaciones: dolor, sueño, satisfacción y vuelta a la vida diaria.",
+    tags: ["Calidad", "Cuestionarios", "Resultados"], file: "v10-p200" }
 ];
 
 window.BONOS = [

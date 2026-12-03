@@ -1,0 +1,265 @@
+{
+  "aviso": "PLACEHOLDER: preguntas de ejemplo para probar el módulo. Pendientes de revisión médica; no usar como contenido final.",
+  "questoes": [
+    {
+      "id": "q001", "volume": 1, "tema": "Preoperatorio", "gratis": true,
+      "enunciado": "¿Qué describe la clasificación ASA?",
+      "alternativas": [
+        "La dificultad prevista de la vía aérea",
+        "El estado físico del paciente antes de la anestesia",
+        "La duración esperada de la cirugía",
+        "La profundidad anestésica necesaria"
+      ],
+      "correta": 1,
+      "explicacion": "La clasificación ASA resume el estado físico previo del paciente. Ayuda a comunicar el riesgo, pero no lo determina por sí sola: también influyen la cirugía y el contexto.",
+      "mapaId": "v01-p002"
+    },
+    {
+      "id": "q002", "volume": 1, "tema": "Vía aérea", "gratis": true,
+      "enunciado": "¿Cuál es el objetivo principal de la preoxigenación?",
+      "alternativas": [
+        "Aumentar la reserva de oxígeno para tolerar mejor la apnea",
+        "Reducir la presión arterial antes de la inducción",
+        "Eliminar el riesgo de aspiración pulmonar",
+        "Acelerar el efecto del hipnótico"
+      ],
+      "correta": 0,
+      "explicacion": "Al reemplazar el nitrógeno pulmonar por oxígeno aumenta la reserva disponible, y con ella el tiempo hasta la desaturación durante la apnea.",
+      "mapaId": "v01-p017"
+    },
+    {
+      "id": "q003", "volume": 1, "tema": "Vía aérea", "gratis": false,
+      "enunciado": "No se logra intubar ni oxigenar al paciente por ningún medio. ¿Qué conducta corresponde?",
+      "alternativas": [
+        "Repetir la laringoscopia con la misma técnica",
+        "Solicitar una gasometría antes de decidir",
+        "Realizar un acceso frontal del cuello de emergencia",
+        "Cambiar de hipnótico y volver a intentar"
+      ],
+      "correta": 2,
+      "explicacion": "Si no es posible intubar ni oxigenar, el acceso frontal del cuello no debe retrasarse. Repetir intentos fallidos prolonga la hipoxemia.",
+      "mapaId": "v01-p020"
+    },
+    {
+      "id": "q004", "volume": 2, "tema": "Farmacología", "gratis": true,
+      "enunciado": "¿Qué efecto circulatorio es característico de la inducción con propofol?",
+      "alternativas": [
+        "Hipertensión por liberación de catecolaminas",
+        "Aumento marcado de la contractilidad cardíaca",
+        "Vasoconstricción periférica intensa",
+        "Hipotensión por vasodilatación y menor tono simpático"
+      ],
+      "correta": 3,
+      "explicacion": "El propofol reduce el tono simpático y produce vasodilatación. La caída de presión es más marcada en pacientes ancianos, hipovolémicos o con poca reserva cardíaca.",
+      "mapaId": "v02-p021"
+    },
+    {
+      "id": "q005", "volume": 2, "tema": "Farmacología", "gratis": false,
+      "enunciado": "¿En qué paciente se debe evitar la succinilcolina por riesgo de hiperpotasemia grave?",
+      "alternativas": [
+        "Paciente con quemaduras extensas de varios días de evolución",
+        "Paciente con hipotiroidismo en tratamiento",
+        "Paciente con asma controlada",
+        "Paciente con reflujo gastroesofágico"
+      ],
+      "correta": 0,
+      "explicacion": "Tras quemaduras extensas, denervación o inmovilización prolongada aumentan los receptores fuera de la placa motora, y la despolarización puede liberar mucho potasio.",
+      "mapaId": "v02-p034"
+    },
+    {
+      "id": "q006", "volume": 2, "tema": "Farmacología", "gratis": false,
+      "enunciado": "¿Cómo revierte el sugammadex el bloqueo producido por rocuronio?",
+      "alternativas": [
+        "Inhibe la acetilcolinesterasa",
+        "Encapsula las moléculas de rocuronio",
+        "Activa directamente el receptor nicotínico",
+        "Acelera el metabolismo hepático del rocuronio"
+      ],
+      "correta": 1,
+      "explicacion": "El sugammadex forma un complejo con el rocuronio y lo retira de la unión neuromuscular. La neostigmina, en cambio, actúa inhibiendo la acetilcolinesterasa.",
+      "mapaId": "v02-p037"
+    },
+    {
+      "id": "q007", "volume": 3, "tema": "Monitorización", "gratis": true,
+      "enunciado": "Después de intubar, ¿qué dato confirma mejor que el tubo está en la vía aérea?",
+      "alternativas": [
+        "El empañamiento del tubo",
+        "La saturación normal en los primeros segundos",
+        "Una onda de capnografía sostenida",
+        "La ausencia de ruidos en el epigastrio"
+      ],
+      "correta": 2,
+      "explicacion": "La onda de capnografía que se mantiene con cada ventilación es el dato más confiable. La saturación tarda en caer y los signos clínicos pueden engañar.",
+      "mapaId": "v03-p043"
+    },
+    {
+      "id": "q008", "volume": 3, "tema": "Monitorización", "gratis": false,
+      "enunciado": "¿Por qué la pulsioximetría convencional puede engañar en una intoxicación por monóxido de carbono?",
+      "alternativas": [
+        "Porque deja de detectar el pulso",
+        "Porque lee la carboxihemoglobina como si fuera oxihemoglobina",
+        "Porque mide el oxígeno disuelto en el plasma",
+        "Porque siempre muestra un valor demasiado bajo"
+      ],
+      "correta": 1,
+      "explicacion": "El pulsioxímetro convencional no distingue bien ambas hemoglobinas y puede mostrar una saturación falsamente normal. La cooximetría permite medir la carboxihemoglobina.",
+      "mapaId": "v03-p042"
+    },
+    {
+      "id": "q009", "volume": 3, "tema": "Fisiología", "gratis": false,
+      "enunciado": "¿Qué factor desplaza hacia la derecha la curva de disociación de la hemoglobina?",
+      "alternativas": [
+        "La alcalosis",
+        "La hipotermia",
+        "La hemoglobina fetal",
+        "La acidosis"
+      ],
+      "correta": 3,
+      "explicacion": "La acidosis, la fiebre y el aumento del dióxido de carbono reducen la afinidad de la hemoglobina por el oxígeno y facilitan su entrega a los tejidos.",
+      "mapaId": "v03-p050"
+    },
+    {
+      "id": "q010", "volume": 4, "tema": "Vía aérea", "gratis": false,
+      "enunciado": "¿Qué busca la inducción de secuencia rápida?",
+      "alternativas": [
+        "Acortar el tiempo con la vía aérea sin proteger",
+        "Evitar el uso de relajantes musculares",
+        "Mantener la ventilación espontánea al intubar",
+        "Disminuir el dolor al inyectar el hipnótico"
+      ],
+      "correta": 0,
+      "explicacion": "Se usa cuando hay riesgo de aspiración: reduce el intervalo entre la pérdida de los reflejos y la protección de la vía aérea con el tubo.",
+      "mapaId": "v04-p066"
+    },
+    {
+      "id": "q011", "volume": 4, "tema": "Farmacología", "gratis": false,
+      "enunciado": "¿Cuál de estos factores reduce la concentración alveolar mínima (CAM)?",
+      "alternativas": [
+        "La hipertermia",
+        "La edad avanzada",
+        "El consumo crónico de alcohol",
+        "La hipernatremia"
+      ],
+      "correta": 1,
+      "explicacion": "La CAM disminuye con la edad, por lo que el paciente anciano necesita menos anestésico inhalado. Los otros tres factores tienden a aumentarla.",
+      "mapaId": "v04-p068"
+    },
+    {
+      "id": "q012", "volume": 5, "tema": "Crisis", "gratis": false,
+      "enunciado": "En la toxicidad sistémica por anestésicos locales, además del soporte vital, ¿qué tratamiento específico se indica?",
+      "alternativas": [
+        "Flumazenil",
+        "Naloxona",
+        "Emulsión lipídica intravenosa",
+        "Dantroleno"
+      ],
+      "correta": 2,
+      "explicacion": "La emulsión lipídica ayuda a retirar el anestésico local de los tejidos sensibles, como el corazón. Se administra junto con el manejo de la vía aérea y de las convulsiones.",
+      "mapaId": "v05-p096"
+    },
+    {
+      "id": "q013", "volume": 5, "tema": "Farmacología", "gratis": false,
+      "enunciado": "¿Cómo se metaboliza la mayoría de los anestésicos locales de tipo éster?",
+      "alternativas": [
+        "Por enzimas microsomales del hígado",
+        "Por eliminación renal sin cambios",
+        "Por eliminación pulmonar",
+        "Por hidrólisis de las esterasas plasmáticas"
+      ],
+      "correta": 3,
+      "explicacion": "La mayoría de los ésteres se hidroliza en el plasma, mientras que las amidas dependen sobre todo del metabolismo hepático.",
+      "mapaId": "v05-p084"
+    },
+    {
+      "id": "q014", "volume": 6, "tema": "Crisis", "gratis": true,
+      "enunciado": "¿Qué hallazgo temprano debe hacer pensar en hipertermia maligna?",
+      "alternativas": [
+        "Aumento del CO₂ espirado que persiste al ventilar más",
+        "Descenso brusco del CO₂ espirado",
+        "Bradicardia aislada",
+        "Hipotermia progresiva"
+      ],
+      "correta": 0,
+      "explicacion": "El hipermetabolismo eleva la producción de CO₂ desde el inicio. El aumento de la temperatura puede aparecer más tarde, por lo que no se debe esperar para sospecharla.",
+      "mapaId": "v06-p102"
+    },
+    {
+      "id": "q015", "volume": 6, "tema": "Crisis", "gratis": false,
+      "enunciado": "¿Cuál es el fármaco de primera línea en la anafilaxia perioperatoria grave?",
+      "alternativas": [
+        "Un corticoide",
+        "La adrenalina",
+        "Un antihistamínico",
+        "Un broncodilatador inhalado"
+      ],
+      "correta": 1,
+      "explicacion": "La adrenalina trata a la vez la vasodilatación, el broncoespasmo y la liberación de mediadores. Los demás fármacos son complementarios y no deben retrasarla.",
+      "mapaId": "v06-p103"
+    },
+    {
+      "id": "q016", "volume": 6, "tema": "Vía aérea", "gratis": false,
+      "enunciado": "Ante un laringoespasmo, ¿cuál es la primera conducta?",
+      "alternativas": [
+        "Administrar un opioide y esperar",
+        "Colocar al paciente en decúbito prono",
+        "Retirar el estímulo y aplicar oxígeno con presión positiva",
+        "Introducir una sonda gástrica"
+      ],
+      "correta": 2,
+      "explicacion": "Se retira el estímulo, se abre la vía aérea y se aplica oxígeno con presión positiva continua. Si no cede, se profundiza la anestesia y se considera un relajante muscular.",
+      "mapaId": "v06-p104"
+    },
+    {
+      "id": "q017", "volume": 7, "tema": "Obstetricia", "gratis": false,
+      "enunciado": "¿Qué medida reduce la compresión aortocava en la embarazada acostada?",
+      "alternativas": [
+        "Mantener el decúbito supino estricto",
+        "Restringir todos los líquidos",
+        "Bajar las piernas por debajo del corazón",
+        "Desplazar el útero hacia la izquierda"
+      ],
+      "correta": 3,
+      "explicacion": "El desplazamiento uterino a la izquierda alivia la compresión de los grandes vasos, mejora el retorno venoso y favorece la perfusión de la placenta.",
+      "mapaId": "v07-p122"
+    },
+    {
+      "id": "q018", "volume": 8, "tema": "Regional", "gratis": false,
+      "enunciado": "¿Qué efecto es frecuente después de un bloqueo interescalénico?",
+      "alternativas": [
+        "Parálisis del hemidiafragma del mismo lado",
+        "Debilidad del cuádriceps",
+        "Retención urinaria",
+        "Bloqueo motor de ambas piernas"
+      ],
+      "correta": 0,
+      "explicacion": "El nervio frénico está cerca del sitio de inyección y suele quedar bloqueado. Por eso se valora con cuidado en pacientes con poca reserva respiratoria.",
+      "mapaId": "v08-p150"
+    },
+    {
+      "id": "q019", "volume": 8, "tema": "Regional", "gratis": false,
+      "enunciado": "Tras retirar un catéter epidural aparecen dolor de espalda y debilidad progresiva en las piernas. ¿Qué corresponde hacer?",
+      "alternativas": [
+        "Esperar a que desaparezca el efecto del anestésico",
+        "Pedir una resonancia urgente y avisar a neurocirugía",
+        "Indicar reposo y reevaluar al día siguiente",
+        "Colocar un parche hemático"
+      ],
+      "correta": 1,
+      "explicacion": "El cuadro sugiere un hematoma epidural. La recuperación neurológica depende de diagnosticarlo y descomprimirlo a tiempo.",
+      "mapaId": "v08-p146"
+    },
+    {
+      "id": "q020", "volume": 10, "tema": "Dolor", "gratis": false,
+      "enunciado": "¿Qué complicación obliga a una vigilancia prolongada después de administrar morfina espinal?",
+      "alternativas": [
+        "Hipertermia maligna",
+        "Metahemoglobinemia",
+        "Depresión respiratoria tardía",
+        "Bloqueo neuromuscular residual"
+      ],
+      "correta": 2,
+      "explicacion": "La morfina es hidrosoluble y asciende lentamente en el líquido cefalorraquídeo, por lo que puede deprimir la respiración horas después de administrarla.",
+      "mapaId": "v10-p191"
+    }
+  ]
+}

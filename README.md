@@ -68,11 +68,15 @@ atlas-web/
 │  ├─ css/app.css
 │  ├─ js/data.js              ← TÍTULOS, VOLUMES, CATEGORIAS, BONOS
 │  ├─ js/app.js               ← lógica, busca, zoom, favoritos, demo
-│  └─ mapas/                  ← 191 mapas em .webp (1400 px) + th/ (miniaturas 620 px)
+│  └─ mapas/                  ← 210 mapas em .webp (1400 px) + th/ (miniaturas 620 px)
+├─ quiz/                      ← módulo Simulacros (versão de teste)
+│  ├─ questoes.json           ← perguntas (PLACEHOLDER, falta revisão médica)
+│  ├─ storage.js              ← acesso e progresso (trocar por Supabase aqui)
+│  └─ quiz.js                 ← telas; OFFER_URL fica no topo
 └─ README.md
 ```
 
-Os mapas vieram da pasta `IMAGENS PARA TRADUZIR/01 - Mapas mentais` (os `.png` originais e os `V01-P001…P020`, `V02-P021…P040`, `V03-P041…P060`, `V04-P061…P080`, `V05-P081…P100`, `V06-P101…P120`, `V07-P121…P140`, `V08-P141…P160` e `V09-P161…P180`),
+Os mapas vieram da pasta `IMAGENS PARA TRADUZIR/01 - Mapas mentais` (os `.png` originais e os `V01-P001…P020`, `V02-P021…P040`, `V03-P041…P060`, `V04-P061…P080`, `V05-P081…P100`, `V06-P101…P120`, `V07-P121…P140`, `V08-P141…P160`, `V09-P161…P180` e `V10-P181…P200`),
 já convertidos para `.webp` (de ~2,4 MB para ~250 KB cada, mesma qualidade visual na tela).
 
 ---
@@ -102,7 +106,7 @@ Tudo em `assets/js/data.js`:
 ## 6. Publicar
 
 - **Vercel / Netlify**: arraste a pasta `atlas-web` na tela de deploy (não precisa configurar nada).
-- Só o `index.html` + `assets/` já bastam.
+- Só o `index.html` + `assets/` + `quiz/` já bastam.
 
 ### Colar no site (embed)
 
@@ -126,7 +130,7 @@ Ou só o app puro, sem moldura:
 
 ## 7. O que é MVP (e o que ficou de fora)
 
-Pronto e funcionando: biblioteca com 191 mapas reais, busca instantânea, filtros por
+Pronto e funcionando: biblioteca com 210 mapas reais, busca instantânea, filtros por
 categoria, filtro por volume, favoritos (salvos no navegador), visor com zoom e
 tela cheia, tela de bônus, toasts de download e recorrido automático.
 
@@ -134,5 +138,4 @@ Ficou de fora de propósito (dá pra adicionar depois, sem refazer nada):
 
 - download real do PDF (hoje mostra o feedback e não salva arquivo)
 - login / área de membros
-- os +200 mapas (é só ir adicionando em `data.js`)
 - versão mobile caprichada (funciona, mas o foco foi a gravação em desktop)

@@ -6,7 +6,7 @@
 
   var MAPS = window.MAPS, VOLS = window.VOLS, CATS = window.CATS, BONOS = window.BONOS;
 
-  var state = { view: "home", q: "", cat: "all", vol: null, id: null };
+  var state = { view: "home", q: "", cat: "all", vol: null, id: null, from: "home" };
   var favs, sugs;
   var canInstall = false;   // lo activa setupPWA() cuando la app se puede instalar
   try { sugs = JSON.parse(localStorage.getItem("atlas.sugs") || "[]"); } catch (e) { sugs = []; }
@@ -92,10 +92,13 @@
   }
 
   function chipsHTML() {
-    var all = '<button class="chip' + (state.cat === "all" ? " is-on" : "") + '" data-cat="all">Todos</button>';
-    return '<div class="filters">' + all + CATS.map(function (c) {
+    var all = '<button class="chip' + (state.cat === "all" ? " is-on" : "") + '" ' + (state.q ? 'data-cat="all"' : 'data-nav="all"') + '>Todos</button>';
+    return '<div class="filters">' + all + catChips() + "</div>";
+  }
+  function catChips() {
+    return CATS.map(function (c) {
       return '<button class="chip' + (state.cat === c ? " is-on" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-    }).join("") + "</div>";
+    }).join("");
   }
 
   /* ---------------- vistas ---------------- */
@@ -123,19 +126,46 @@
     if (card) card.hidden = true;
   }
 
+  /* ---------------- inicio ---------------- */
+  var REC_KEY = "atlas.recent";
+  function recents() {
+    if (demo.running || /[?&]demo\b/.test(location.search)) return [];
+    try { return JSON.parse(localStorage.getItem(REC_KEY) || "[]").map(byId).filter(Boolean); } catch (e) { return []; }
+  }
+  function addRecent(id) {
+    if (demo.running || !byId(id)) return;
+    var ids = [id].concat(recents().map(function (m) { return m.id; }).filter(function (x) { return x !== id; })).slice(0, 4);
+    try { localStorage.setItem(REC_KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+  function volNum(n) { return n < 10 ? "0" + n : n; }
+
+  function viewStart() {
+    var rec = recents();
+    return heroHTML() + instHTML() +
+      (rec.length ? '<div class="sec-h"><div><h2>Continúa tu repaso</h2></div></div><div class="recs">' + rec.map(function (m) {
+        return '<button class="rec" data-card="' + m.id + '"><img src="assets/mapas/th/' + m.file + '.webp" alt=""><span>' + esc(m.title) + '</span></button>';
+      }).join("") + '</div>' : "") +
+      '<div class="sec-h"><div><h2>Explora por volumen</h2></div><button class="link" data-nav="all">Ver los ' + MAPS.length + ' mapas</button></div>' +
+      '<div class="vgrid">' + VOLS.filter(function (v) { return volCount(v.n); }).map(function (v) {
+        var own = MAPS.filter(function (m) { return m.vol === v.n; });
+        var cover = own.filter(function (m) { return m.id.charAt(0) === "v"; })[0] || own[0];
+        return '<button class="vcard" data-vol="' + v.n + '" style="--c:' + v.color + '">' +
+          '<img src="assets/mapas/th/' + cover.file + '.webp" alt="" loading="lazy">' +
+          '<span class="vc-b"><i>Volumen ' + volNum(v.n) + '</i><b>' + esc(v.name) + '</b><em>' + own.length + (own.length === 1 ? " mapa" : " mapas") + '</em></span></button>';
+      }).join("") + '</div>' +
+      '<div class="sec-h"><div><h2>Busca por tema</h2></div></div><div class="topics">' + catChips() + '</div>';
+  }
+
   function viewHome() {
-    var arr = list();
-    var showHero = !state.q && state.cat === "all" && !state.vol;
-    var title = "Todos los mapas";
-    var sub = arr.length + " de +200 mapas · 10 volúmenes";
+    if (!state.q && state.cat === "all" && !state.vol) return viewStart();
+    var arr = list(), title, sub;
     if (state.q) { title = 'Resultados para “' + esc(state.q) + '”'; sub = arr.length + (arr.length === 1 ? " mapa encontrado" : " mapas encontrados"); }
     else if (state.vol) { var v = volOf(state.vol); title = "Volumen " + (state.vol < 10 ? "0" + state.vol : state.vol) + " · " + v.name; var c = volCount(state.vol); sub = c + (c === 1 ? " mapa en este volumen" : " mapas en este volumen"); }
     else if (state.cat !== "all") { title = state.cat; sub = arr.length + " mapas en esta categoría"; }
 
-    return (showHero ? heroHTML() + instHTML() : "") +
-      chipsHTML() +
+    return (state.vol ? "" : chipsHTML()) +
       '<div class="sec-h"><div><h2>' + title + '<span>' + sub + '</span></h2>' +
-      (state.vol || state.cat !== "all" || state.q ? '<p><button class="link" data-nav="home">Limpiar filtros</button></p>' : "") +
+      '<p><button class="link" data-nav="home">' + (state.vol ? "Volver al inicio" : "Limpiar filtros") + '</button></p>' +
       "</div></div>" +
       gridHTML(arr);
   }
@@ -143,7 +173,11 @@
   function viewAll() {
     state.cat = "all"; state.vol = null; state.q = "";
     $("#q").value = "";
-    return '<div class="sec-h"><div><h2>Todos los mapas<span>' + MAPS.length + " mapas · " + VOLS.length + " volúmenes</span></h2></div></div>" + gridHTML(MAPS);
+    return '<div class="sec-h"><div><h2>Todos los mapas<span>' + MAPS.length + " mapas · " + VOLS.length + " volúmenes</span></h2></div></div>" +
+      VOLS.filter(function (v) { return volCount(v.n); }).map(function (v) {
+        return '<h3 class="vsec"><i style="background:' + v.color + '"></i>Volumen ' + volNum(v.n) + ' · ' + esc(v.name) + '<span>' + volCount(v.n) + '</span></h3>' +
+          gridHTML(MAPS.filter(function (m) { return m.vol === v.n; }));
+      }).join("");
   }
 
   function viewFav() {
@@ -227,7 +261,7 @@
     var v = volOf(m.vol), on = favs.has(m.id);
     var idx = MAPS.indexOf(m);
     return '<div class="dt-top">' +
-        '<button class="back" data-back>' + ICON.back + 'Todos los mapas</button>' +
+        '<button class="back" data-back>' + ICON.back + 'Volver</button>' +
         '<div class="dt-nav">' +
           '<button class="btn btn-line" data-prev="' + (idx > 0 ? MAPS[idx - 1].id : "") + '">' + ICON.left + '</button>' +
           '<button class="btn btn-line" data-next="' + (idx < MAPS.length - 1 ? MAPS[idx + 1].id : "") + '">' + ICON.right + '</button>' +
@@ -264,6 +298,7 @@
     else if (state.view === "bonus") host.innerHTML = viewBonus();
     else if (state.view === "sug") host.innerHTML = viewSug();
     else if (state.view === "all") host.innerHTML = viewAll();
+    else if (state.view === "quiz") host.innerHTML = window.Simulacros.html();
     else host.innerHTML = viewHome();
 
     $$(".nav-i").forEach(function (b) {
@@ -283,12 +318,20 @@
   function go(nav) {
     state.view = nav; state.id = null;
     if (nav === "home") { state.cat = "all"; state.vol = null; state.q = ""; $("#q").value = ""; }
+    if (nav === "quiz") window.Simulacros.entrar();
     if (nav !== "map") resetViewport();
     render();
   }
 
+  function goBack() {
+    state.view = state.from; state.id = null; render();
+    if (state.view === "quiz") window.scrollTo(0, state.y); else resetViewport();   // en la revisión se vuelve a la misma pregunta
+  }
+
   function openMap(id) {
     if (!id) return;
+    if (state.view !== "map") { state.from = state.view; state.y = window.scrollY; }
+    addRecent(id);
     state.view = "map"; state.id = id; resetViewport(); render();
   }
 
@@ -501,10 +544,10 @@
       setTimeout(function () { $$(".toast").forEach(function (t) { t.remove(); }); toast("19 PDFs listos · descarga iniciada"); }, 1000);
       return;
     }
-    if ((el = e.target.closest("[data-back]"))) { state.view = "home"; state.id = null; render(); resetViewport(); return; }
+    if ((el = e.target.closest("[data-back]"))) { goBack(); return; }
     if ((el = e.target.closest("[data-prev]"))) { openMap(el.getAttribute("data-prev")); return; }
     if ((el = e.target.closest("[data-next]"))) { openMap(el.getAttribute("data-next")); return; }
-    if ((el = e.target.closest("[data-cat]"))) { state.cat = el.getAttribute("data-cat"); state.vol = null; state.view = "home"; state.id = null; render(); return; }
+    if ((el = e.target.closest("[data-cat]"))) { state.cat = el.getAttribute("data-cat"); state.vol = null; state.view = "home"; state.id = null; render(); resetViewport(); return; }
     if ((el = e.target.closest("[data-vol]"))) {
       var n = parseInt(el.getAttribute("data-vol"), 10);
       state.vol = n; state.cat = "all"; state.view = "home"; state.id = null; closeNav(); render(); resetViewport(); return;
@@ -545,7 +588,7 @@
       if (document.body.classList.contains("nav-open")) closeNav();
       else if ($("#lb").classList.contains("is-on")) closeLB();
       else if (demo.running) stopDemo();
-      else if (state.view === "map") { state.view = "all"; render(); resetViewport(); }
+      else if (state.view === "map") goBack();
       else if (state.view !== "home") go("home");
     }
     if (state.view === "map" && !e.target.closest("input")) {
@@ -838,6 +881,10 @@
   renderVols();
   render();
   bindLB();
+  window.Simulacros.init({
+    render: function () { render(); }, toast: toast, esc: esc, volOf: volOf,
+    activa: function () { return state.view === "quiz"; }
+  });
 
   var params = new URLSearchParams(location.search);
   // En modo demo (y en el embed, que usa ?demo=1) se mantiene el perfil de ejemplo.

@@ -12,6 +12,9 @@ var SHELL_URLS = [
   "/assets/css/app.css",
   "/assets/js/data.js",
   "/assets/js/app.js",
+  "/quiz/storage.js",
+  "/quiz/quiz.js",
+  "/quiz/questoes.json",
   "/manifest.webmanifest",
   "/assets/icons/icon-192.png"
 ];
