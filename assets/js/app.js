@@ -7,7 +7,9 @@
   var MAPS = window.MAPS, VOLS = window.VOLS, CATS = window.CATS, BONOS = window.BONOS;
 
   var state = { view: "home", q: "", cat: "all", vol: null, id: null };
-  var favs;
+  var favs, sugs;
+  try { sugs = JSON.parse(localStorage.getItem("atlas.sugs") || "[]"); } catch (e) { sugs = []; }
+  if (!Array.isArray(sugs)) sugs = [];
   try { favs = new Set(JSON.parse(localStorage.getItem("atlas.favs") || "[]")); }
   catch (e) { favs = new Set(); }
 
@@ -19,6 +21,7 @@
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
 
   var ICON = {
+    send: '<svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>',
     heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5-7.5 9.6-7.5 9.6z"/></svg>',
     back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
     left: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -126,6 +129,43 @@
         : '<div class="empty">' + ICON.heart + '<b>Todavía no guardaste ningún mapa</b><span>Toca el corazón en cualquier tarjeta para tenerlo a mano.</span></div>');
   }
 
+  /* ---------------- sugerencias ---------------- */
+  var LEVELS = ["Estudiante de Medicina", "Residente", "Anestesiólogo/a", "Otro"];
+  function fmtDate(t) {
+    var d = new Date(t), p = function (n) { return n < 10 ? "0" + n : n; };
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear();
+  }
+  function viewSug() {
+    var opts = function (arr, ph) {
+      return '<option value="">' + ph + '</option>' + arr.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join("");
+    };
+    return '<div class="sec-h"><div><h2>Sugerencias<span>Pide el próximo mapa</span></h2>' +
+      '<p>Cuéntanos qué tema te gustaría ver convertido en mapa mental. La Dra. revisa cada sugerencia para los próximos volúmenes.</p></div></div>' +
+      '<div class="sug-wrap">' +
+        '<form class="sug-card" id="sugForm" autocomplete="off">' +
+          '<label class="sug-f"><span>Tema del mapa <i>*</i></span>' +
+            '<input id="sugTopic" type="text" maxlength="90" required placeholder="Ej.: Bloqueo del plano erector de la espina"></label>' +
+          '<div class="sug-row">' +
+            '<label class="sug-f"><span>Área relacionada</span><select id="sugArea">' + opts(VOLS.map(function (v) { return v.name; }), "Elige un área (opcional)") + '</select></label>' +
+            '<label class="sug-f"><span>Eres…</span><select id="sugLevel">' + opts(LEVELS, "Elige una opción (opcional)") + '</select></label>' +
+          '</div>' +
+          '<label class="sug-f"><span>¿Qué debería incluir?</span>' +
+            '<textarea id="sugDetail" rows="4" maxlength="600" placeholder="Puntos clave, dudas frecuentes, en qué situación lo usarías…"></textarea></label>' +
+          '<button class="btn btn-primary sug-go" type="submit">' + ICON.send + 'Enviar sugerencia</button>' +
+        '</form>' +
+        '<aside class="sug-list"><b>Tus sugerencias</b>' +
+          (sugs.length ? sugs.slice().reverse().map(function (s) {
+            return '<div class="sug-it"><strong>' + esc(s.topic) + '</strong><span>' +
+              esc([s.area, fmtDate(s.at)].filter(Boolean).join(" · ")) + '</span></div>';
+          }).join("")
+          : '<p>Todavía no enviaste ninguna. ¡La primera puede convertirse en el próximo mapa!</p>') +
+        '</aside>' +
+      '</div>';
+  }
+  /* Punto de conexión: cuando exista el destino (WhatsApp, e-mail, planilha…),
+     enviar la sugerencia desde aquí. Por ahora queda guardada en este dispositivo. */
+  function sendSuggestion(s) { return Promise.resolve(s); }
+
   function bonoIcon(k) {
     var P = {
       flask: '<path d="M9 3h6"/><path d="M10 3v6L5 19a1 1 0 0 0 .9 1.5h12.2A1 1 0 0 0 19 19l-5-10V3"/><path d="M7.5 14h9"/>',
@@ -197,6 +237,7 @@
     if (state.view === "map") host.innerHTML = viewMap();
     else if (state.view === "fav") host.innerHTML = viewFav();
     else if (state.view === "bonus") host.innerHTML = viewBonus();
+    else if (state.view === "sug") host.innerHTML = viewSug();
     else if (state.view === "all") host.innerHTML = viewAll();
     else host.innerHTML = viewHome();
 
@@ -205,6 +246,8 @@
       b.classList.toggle("is-on", k === state.view || (state.view === "home" && k === "home"));
     });
     $("#favCount").textContent = favs.size;
+    $("#sugCount").textContent = sugs.length; $("#sugCount").hidden = !sugs.length;
+    $(".sug-i").classList.toggle("is-on", state.view === "sug");
     $("#totCount").textContent = "+200";
     document.title = state.view === "map" && byId(state.id) ? byId(state.id).title + " · Atlas Visual" : "Atlas Visual de Anestesiología · Biblioteca";
     bindStage();
@@ -443,6 +486,21 @@
     }
     if ((el = e.target.closest("[data-nav]"))) { closeNav(); go(el.getAttribute("data-nav")); return; }
     if ((el = e.target.closest("[data-demo]"))) { startDemo(); return; }
+  });
+
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "sugForm") return;
+    e.preventDefault();
+    var topic = $("#sugTopic").value.trim();
+    if (!topic) { $("#sugTopic").focus(); return; }
+    var s = { topic: topic, area: $("#sugArea").value, level: $("#sugLevel").value,
+              detail: $("#sugDetail").value.trim(), name: getName(), at: Date.now() };
+    sendSuggestion(s).then(function () {
+      sugs.push(s);
+      try { localStorage.setItem("atlas.sugs", JSON.stringify(sugs)); } catch (err) {}
+      render();
+      toast("¡Gracias! Tu sugerencia fue registrada.");
+    });
   });
 
   $("#q").addEventListener("input", function (e) {
