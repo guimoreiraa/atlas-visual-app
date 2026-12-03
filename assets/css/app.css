@@ -378,9 +378,9 @@ body.is-demo,body.is-demo *{cursor:none!important}
   .side{
     position:fixed;left:0;top:0;bottom:0;height:auto;width:min(290px,84vw);z-index:9000;
     transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
-    box-shadow:20px 0 50px -20px rgba(0,0,0,.6);overscroll-behavior:contain;
+    overscroll-behavior:contain;
   }
-  body.nav-open .side{transform:none}
+  body.nav-open .side{transform:none;box-shadow:20px 0 50px -20px rgba(0,0,0,.6)}
   .side-bd{display:block;position:fixed;inset:0;z-index:8999;background:rgba(8,16,19,.5);
     opacity:0;pointer-events:none;transition:opacity .2s}
   body.nav-open .side-bd{opacity:1;pointer-events:auto}
@@ -441,6 +441,22 @@ button.user:hover b{color:#fff}
 .inst[hidden]{display:none}
 .inst:hover{background:rgba(28,150,160,.3)}
 .inst svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ins{display:flex;align-items:center;gap:14px;margin-top:14px;padding:13px 14px 13px 16px;border-radius:15px;
+  background:linear-gradient(120deg,#E3F3F2,#FBF7EE 70%);border:1px solid rgba(14,124,134,.24)}
+.ins[hidden]{display:none}
+.ins-ic{width:42px;height:42px;flex:none}
+.ins-t{flex:1;min-width:0}
+.ins-t b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.ins-t span{display:block;margin-top:2px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.ins-x{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:9px}
+.ins-x:hover{background:rgba(12,26,32,.06)}
+.ins-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:560px){
+  .ins{flex-wrap:wrap;position:relative;padding:15px}
+  .ins-t{padding-right:26px}
+  .ins .btn{width:100%}
+  .ins-x{position:absolute;top:6px;right:6px}
+}
 .ios-steps{margin:18px 0 6px;padding-left:22px;text-align:left;font-size:14px;line-height:1.5;color:var(--ink2)}
 .ios-steps li{margin:8px 0}
 /* iPhone amplía la página al tocar campos con letra menor de 16px */

@@ -8,6 +8,7 @@
 
   var state = { view: "home", q: "", cat: "all", vol: null, id: null };
   var favs, sugs;
+  var canInstall = false;   // lo activa setupPWA() cuando la app se puede instalar
   try { sugs = JSON.parse(localStorage.getItem("atlas.sugs") || "[]"); } catch (e) { sugs = []; }
   if (!Array.isArray(sugs)) sugs = [];
   try { favs = new Set(JSON.parse(localStorage.getItem("atlas.favs") || "[]")); }
@@ -98,6 +99,30 @@
   }
 
   /* ---------------- vistas ---------------- */
+  /* ---------------- aviso para instalar la app ---------------- */
+  var INST_KEY = "atlas.inst", INST_PAUSE = 7 * 24 * 60 * 60 * 1000;   // si lo cierran, vuelve a los 7 días
+  function instPaused() {
+    try { return Date.now() - (+localStorage.getItem(INST_KEY) || 0) < INST_PAUSE; } catch (e) { return false; }
+  }
+  function instHTML() {
+    return '<section class="ins" id="instCard"' + (canInstall && !instPaused() ? "" : " hidden") + '>' +
+      '<svg class="ins-ic" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>' +
+      '<div class="ins-t"><b>Lleva el Atlas en tu pantalla de inicio</b><span>Ábrelo con un toque y repasa sin internet los mapas que ya viste.</span></div>' +
+      '<button class="btn btn-primary" type="button" data-install>Instalar la app</button>' +
+      '<button class="ins-x" type="button" data-install-close aria-label="Cerrar aviso"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+    '</section>';
+  }
+  function syncInstall() {
+    $("#installBtn").hidden = !canInstall;
+    var card = $("#instCard");
+    if (card) card.hidden = !canInstall || instPaused();
+  }
+  function pauseInstall() {
+    try { localStorage.setItem(INST_KEY, Date.now()); } catch (e) {}
+    var card = $("#instCard");
+    if (card) card.hidden = true;
+  }
+
   function viewHome() {
     var arr = list();
     var showHero = !state.q && state.cat === "all" && !state.vol;
@@ -107,7 +132,7 @@
     else if (state.vol) { var v = volOf(state.vol); title = "Volumen " + (state.vol < 10 ? "0" + state.vol : state.vol) + " · " + v.name; var c = volCount(state.vol); sub = c + (c === 1 ? " mapa en este volumen" : " mapas en este volumen"); }
     else if (state.cat !== "all") { title = state.cat; sub = arr.length + " mapas en esta categoría"; }
 
-    return (showHero ? heroHTML() : "") +
+    return (showHero ? heroHTML() + instHTML() : "") +
       chipsHTML() +
       '<div class="sec-h"><div><h2>' + title + '<span>' + sub + '</span></h2>' +
       (state.vol || state.cat !== "all" || state.q ? '<p><button class="link" data-nav="home">Limpiar filtros</button></p>' : "") +
@@ -786,21 +811,26 @@
   /* ---------------- app instalable (PWA) ---------------- */
   function setupPWA() {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
-    var btn = $("#installBtn"), ios = $("#ios"), ask = null;
+    var ios = $("#ios"), ask = null;
     var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     if (standalone) return;
     // iPadOS se identifica como Mac, pero con pantalla táctil.
     var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (isIOS) btn.hidden = false;
-    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; btn.hidden = false; });
-    window.addEventListener("appinstalled", function () { btn.hidden = true; toast("¡App instalada!"); });
-    btn.addEventListener("click", function () {
+    var can = function (v) { canInstall = v; syncInstall(); };
+    if (isIOS) can(true);
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; can(true); });
+    window.addEventListener("appinstalled", function () { can(false); toast("¡App instalada!"); });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-install-close]")) { pauseInstall(); return; }
+      if (!e.target.closest("[data-install]")) return;
       closeNav();
-      if (ask) { ask.prompt(); ask = null; btn.hidden = true; }
+      if (ask) { ask.prompt(); ask = null; can(false); }
       else { ios.classList.add("is-on"); ios.setAttribute("aria-hidden", "false"); }
     });
     ios.addEventListener("click", function (e) {
-      if (e.target === ios || e.target.id === "iosOk") { ios.classList.remove("is-on"); ios.setAttribute("aria-hidden", "true"); }
+      if (e.target !== ios && e.target.id !== "iosOk") return;
+      ios.classList.remove("is-on"); ios.setAttribute("aria-hidden", "true");
+      if (e.target.id === "iosOk") pauseInstall();
     });
   }
 
