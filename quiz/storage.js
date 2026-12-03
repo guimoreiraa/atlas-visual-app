@@ -10,8 +10,13 @@
   var ACCESO_KEY = "atlas.simulacros.acceso", PROG_KEY = "atlas.simulacros.progreso";
 
   /* SOLO PARA PRUEBAS — quitar al conectar Supabase.
+     true = abierto para todos, sin candado; false = vuelve el candado. */
+  var ABIERTO_PARA_TODOS = true;
+
+  /* SOLO PARA PRUEBAS — quitar al conectar Supabase.
      ?simulacros=1 libera el módulo en este navegador; ?simulacros=0 lo vuelve a bloquear. */
   function accesoDePrueba() {
+    if (ABIERTO_PARA_TODOS) return true;
     var p = new URLSearchParams(location.search).get("simulacros");
     if (p === "1") localStorage.setItem(ACCESO_KEY, "1");
     if (p === "0") localStorage.removeItem(ACCESO_KEY);
