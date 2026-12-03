@@ -391,6 +391,9 @@ body.is-demo,body.is-demo *{cursor:none!important}
   .menu-logo svg{width:34px;height:34px;display:block}
   .menu-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .topbar{padding:11px 16px;gap:8px}
+  .side-sec{flex:none}
+  .vols{overflow:visible}
+  .side-foot{margin-top:auto}
   .search{min-width:0}
   .sug-wrap{grid-template-columns:1fr}
   .sug-go{align-self:stretch}
@@ -432,5 +435,15 @@ button.user:hover b{color:#fff}
 .wl-skip{margin-top:10px;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:6px}
 .wl-skip:hover{color:var(--ink2)}
 .wl.is-first .wl-skip{display:none}
+/* ---------- instalar la app ---------- */
+.inst{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:38px;margin-bottom:10px;border-radius:10px;
+  border:1px solid rgba(127,217,222,.3);background:rgba(28,150,160,.18);color:#BFEDEF;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.inst[hidden]{display:none}
+.inst:hover{background:rgba(28,150,160,.3)}
+.inst svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ios-steps{margin:18px 0 6px;padding-left:22px;text-align:left;font-size:14px;line-height:1.5;color:var(--ink2)}
+.ios-steps li{margin:8px 0}
+/* iPhone amplía la página al tocar campos con letra menor de 16px */
+@media(pointer:coarse){.search input,.wl-f input,.sug-f input,.sug-f select,.sug-f textarea{font-size:16px}}
 @media(max-width:560px){.sug-row{grid-template-columns:1fr}.sug-card{padding:18px}}
 @media(max-width:480px){.wl-card{padding:28px 20px 20px}.wl-card h2{font-size:23px}}

@@ -783,6 +783,27 @@
   if (TOUCH) $("#lbHint").textContent = "Pellizca para ampliar · arrastra para mover · toca dos veces para acercar";
   $("#user").addEventListener("click", function () { if (!demo.running) { closeNav(); openWelcome(false); } });
 
+  /* ---------------- app instalable (PWA) ---------------- */
+  function setupPWA() {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
+    var btn = $("#installBtn"), ios = $("#ios"), ask = null;
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (standalone) return;
+    // iPadOS se identifica como Mac, pero con pantalla táctil.
+    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) btn.hidden = false;
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; btn.hidden = false; });
+    window.addEventListener("appinstalled", function () { btn.hidden = true; toast("¡App instalada!"); });
+    btn.addEventListener("click", function () {
+      closeNav();
+      if (ask) { ask.prompt(); ask = null; btn.hidden = true; }
+      else { ios.classList.add("is-on"); ios.setAttribute("aria-hidden", "false"); }
+    });
+    ios.addEventListener("click", function (e) {
+      if (e.target === ios || e.target.id === "iosOk") { ios.classList.remove("is-on"); ios.setAttribute("aria-hidden", "true"); }
+    });
+  }
+
   /* ---------------- arranque ---------------- */
   renderVols();
   render();
@@ -791,6 +812,7 @@
   var params = new URLSearchParams(location.search);
   // En modo demo (y en el embed, que usa ?demo=1) se mantiene el perfil de ejemplo.
   if (!params.has("demo")) {
+    setupPWA();
     if (getName()) applyName(getName());
     else openWelcome(true);
   }

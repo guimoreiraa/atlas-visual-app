@@ -60,8 +60,11 @@ Sugestão de narração por cima (take único, ~25 s):
 ```
 atlas-web/
 ├─ index.html                 ← o app
+├─ manifest.webmanifest       ← nome, cores e ícones do app instalado (PWA)
+├─ sw.js                      ← funcionamento offline (não precisa mexer ao adicionar mapas)
 ├─ embed.html                 ← app dentro de moldura de navegador (para o site)
 ├─ assets/
+│  ├─ icons/                  ← ícones do app instalado
 │  ├─ css/app.css
 │  ├─ js/data.js              ← TÍTULOS, VOLUMES, CATEGORIAS, BONOS
 │  ├─ js/app.js               ← lógica, busca, zoom, favoritos, demo
