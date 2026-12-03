@@ -174,7 +174,7 @@
             '<div class="vw-tools"><button data-zoom="-">−</button><button data-zoom="+">+</button>' +
             '<button data-lightbox="' + m.id + '">Ampliar</button></div></div>' +
           '<div class="vw-stage" id="stage"><img id="stageImg" src="assets/mapas/' + m.file + '.webp" alt="' + esc(m.title) + '"></div>' +
-          '<div class="vw-hint">' + ICON.move + 'Rueda del mouse para ampliar · arrastra para mover</div>' +
+          '<div class="vw-hint">' + ICON.move + (TOUCH ? 'Pellizca para ampliar · toca dos veces para acercar' : 'Rueda del mouse para ampliar · arrastra para mover') + '</div>' +
         '</div>' +
         '<aside class="side-panel">' +
           '<span class="dt-vol"><i style="background:' + v.color + '"></i>Vol. ' + (m.vol < 10 ? "0" + m.vol : m.vol) + ' · ' + esc(v.name) + '</span>' +
@@ -224,6 +224,36 @@
     state.view = "map"; state.id = id; resetViewport(); render();
   }
 
+  /* ---------------- pellizco (2 dedos) ---------------- */
+  var TOUCH = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  function pinch(el, getZ, zoomAt, onEnd) {
+    var pts = {}, start = null, st = { active: false };
+    var list = function () { return Object.keys(pts).map(function (k) { return pts[k]; }); };
+    var dist = function (p) { return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1; };
+    el.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "touch") return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var p = list();
+      if (p.length === 2) { start = { d: dist(p), z: getZ() }; st.active = true; }
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var p = list();
+      if (start && p.length === 2) {
+        e.preventDefault();
+        zoomAt(start.z * dist(p) / start.d, (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+      }
+    });
+    var up = function (e) {
+      delete pts[e.pointerId];
+      if (start && list().length < 2) { start = null; st.active = false; if (onEnd) onEnd(); }
+    };
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    return st;
+  }
+
   /* ---------------- zoom del visor ---------------- */
   var pan = { x: 0, y: 0, z: 1 };
   function bindStage() {
@@ -255,14 +285,15 @@
     }, { passive: false });
 
     var drag = null;
+    var pz = pinch(stage, function () { return pan.z; }, zoomAt, function () { drag = null; });
     stage.addEventListener("pointerdown", function (e) {
-      if (pan.z <= 1) return;
+      if (pan.z <= 1 || pz.active) return;
       drag = { x: e.clientX - pan.x, y: e.clientY - pan.y };
       stage.setPointerCapture(e.pointerId);
       stage.style.cursor = "grabbing";
     });
     stage.addEventListener("pointermove", function (e) {
-      if (!drag) return;
+      if (!drag || pz.active) return;
       pan.x = e.clientX - drag.x; pan.y = e.clientY - drag.y; paint();
     });
     stage.addEventListener("pointerup", function () {
@@ -328,13 +359,14 @@
       zoomLB(lb.z * (e.deltaY < 0 ? 1.16 : 1 / 1.16), e.clientX, e.clientY);
     }, { passive: false });
     var drag = null;
+    var pz = pinch(stage, function () { return lb.z; }, zoomLB, function () { drag = null; });
     stage.addEventListener("pointerdown", function (e) {
-      if (lb.z <= 1) return;
+      if (lb.z <= 1 || pz.active) return;
       drag = { x: e.clientX - lb.x, y: e.clientY - lb.y };
       stage.setPointerCapture(e.pointerId); stage.style.cursor = "grabbing";
     });
     stage.addEventListener("pointermove", function (e) {
-      if (!drag) return;
+      if (!drag || pz.active) return;
       lb.x = e.clientX - drag.x; lb.y = e.clientY - drag.y; paintLB();
     });
     stage.addEventListener("pointerup", function () { drag = null; paintLB(); });
@@ -407,9 +439,9 @@
     if ((el = e.target.closest("[data-cat]"))) { state.cat = el.getAttribute("data-cat"); state.vol = null; state.view = "home"; state.id = null; render(); return; }
     if ((el = e.target.closest("[data-vol]"))) {
       var n = parseInt(el.getAttribute("data-vol"), 10);
-      state.vol = n; state.cat = "all"; state.view = "home"; state.id = null; render(); resetViewport(); return;
+      state.vol = n; state.cat = "all"; state.view = "home"; state.id = null; closeNav(); render(); resetViewport(); return;
     }
-    if ((el = e.target.closest("[data-nav]"))) { go(el.getAttribute("data-nav")); return; }
+    if ((el = e.target.closest("[data-nav]"))) { closeNav(); go(el.getAttribute("data-nav")); return; }
     if ((el = e.target.closest("[data-demo]"))) { startDemo(); return; }
   });
 
@@ -427,7 +459,8 @@
     }
     if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
     if (e.key === "Escape") {
-      if ($("#lb").classList.contains("is-on")) closeLB();
+      if (document.body.classList.contains("nav-open")) closeNav();
+      else if ($("#lb").classList.contains("is-on")) closeLB();
       else if (demo.running) stopDemo();
       else if (state.view === "map") { state.view = "all"; render(); resetViewport(); }
       else if (state.view !== "home") go("home");
@@ -642,7 +675,8 @@
     try { return (localStorage.getItem(NAME_KEY) || "").trim(); } catch (e) { return ""; }
   }
   function initials(name) {
-    var p = name.replace(/^(dra?|dr)\.?\s+/i, "").split(/\s+/).filter(Boolean);
+    var p = name.replace(/^\s*(dra?|dr)\.?(\s+|$)/i, "").split(/\s+/).filter(Boolean);
+    if (!p.length) p = name.trim().split(/\s+/).filter(Boolean);
     if (!p.length) return "?";
     return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
   }
@@ -675,7 +709,21 @@
     toast(first ? "¡Hola, " + name.split(" ")[0] + "! Tu biblioteca está lista." : "Nombre actualizado", "ok");
   });
   $("#wlSkip").addEventListener("click", closeWelcome);
-  $("#user").addEventListener("click", function () { if (!demo.running) openWelcome(false); });
+
+  /* ---------------- menú móvil (gaveta) ---------------- */
+  function openNav() {
+    document.body.classList.add("nav-open");
+    $("#menuBtn").setAttribute("aria-expanded", "true");
+  }
+  function closeNav() {
+    if (!document.body.classList.contains("nav-open")) return;
+    document.body.classList.remove("nav-open");
+    $("#menuBtn").setAttribute("aria-expanded", "false");
+  }
+  $("#menuBtn").addEventListener("click", openNav);
+  $("#sideBd").addEventListener("click", closeNav);
+  if (TOUCH) $("#lbHint").textContent = "Pellizca para ampliar · arrastra para mover · toca dos veces para acercar";
+  $("#user").addEventListener("click", function () { if (!demo.running) { closeNav(); openWelcome(false); } });
 
   /* ---------------- arranque ---------------- */
   renderVols();
