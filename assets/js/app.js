@@ -146,7 +146,7 @@
           '<label class="sug-f"><span>Tema del mapa <i>*</i></span>' +
             '<input id="sugTopic" type="text" maxlength="90" required placeholder="Ej.: Bloqueo del plano erector de la espina"></label>' +
           '<div class="sug-row">' +
-            '<label class="sug-f"><span>Área relacionada</span><select id="sugArea">' + opts(VOLS.map(function (v) { return v.name; }), "Elige un área (opcional)") + '</select></label>' +
+            '<label class="sug-f"><span>Área relacionada</span><select id="sugArea">' + opts(VOLS.filter(function (v) { return volCount(v.n); }).map(function (v) { return v.name; }), "Elige un área (opcional)") + '</select></label>' +
             '<label class="sug-f"><span>Eres…</span><select id="sugLevel">' + opts(LEVELS, "Elige una opción (opcional)") + '</select></label>' +
           '</div>' +
           '<label class="sug-f"><span>¿Qué debería incluir?</span>' +
