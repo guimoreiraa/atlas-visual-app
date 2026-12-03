@@ -82,7 +82,7 @@
       '<div class="hero-deck">' +
         '<img src="assets/mapas/th/v01-p014.webp" alt="">' +
         '<img src="assets/mapas/th/v02-p021.webp" alt="">' +
-        '<img src="assets/mapas/th/19.webp" alt="">' +
+        '<img src="assets/mapas/th/v06-p102.webp" alt="">' +
       '</div>' +
     '</section>';
   }
